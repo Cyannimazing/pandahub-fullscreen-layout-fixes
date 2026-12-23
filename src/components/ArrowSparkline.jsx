@@ -9,12 +9,14 @@ export default function ArrowSparkline({ className = "h-10 w-32", stroke = "#48A
         opacity="0.72"
       />
       <path
+        data-draw-line
         d="M4 38 C 36 34, 72 24, 128 10"
         stroke={stroke}
         strokeWidth="2.4"
         strokeLinecap="round"
       />
       <path
+        data-draw-line
         d="M119 8 L130 9 L126 20"
         stroke={stroke}
         strokeWidth="2.4"

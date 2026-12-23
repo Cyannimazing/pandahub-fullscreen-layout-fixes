@@ -32,7 +32,7 @@ export function StateView({ device = "full" }) {
           <div className={`grid gap-6 ${isMob || isTab ? "grid-cols-1" : "grid-cols-12 items-stretch"}`}>
             {/* Left Column: H1 + Icon Badges + Compact Price Estimator (Flush bottom alignment!) */}
             <div className={`flex flex-col justify-between gap-4 ${isMob || isTab ? "" : "col-span-6"}`}>
-              <div>
+              <div data-hero-copy>
               <span className="font-mono text-[10.5px] font-medium uppercase tracking-wider text-panda-blueInk">
                 Home / Locations / California
               </span>
@@ -141,7 +141,7 @@ export function StateView({ device = "full" }) {
             </div>
 
             {/* Right Column: Interactive California Relief Map (Flush equal height with Left Column!) */}
-            <div className={`flex flex-col ${isMob || isTab ? "" : "col-span-6"}`}>
+            <div data-hero-card className={`flex flex-col ${isMob || isTab ? "" : "col-span-6"}`}>
               <CaliforniaReliefMap
                 selectedId={selectedCityId}
                 onSelect={setSelectedCityId}
@@ -195,7 +195,7 @@ export function StateView({ device = "full" }) {
               ))}
             </div>
           ) : (
-            <div className={`mt-4 grid gap-3 ${isMob ? "grid-cols-1" : isTab ? "grid-cols-2" : "grid-cols-4"}`}>
+            <div data-reveal-grid className={`mt-4 grid gap-3 ${isMob ? "grid-cols-1" : isTab ? "grid-cols-2" : "grid-cols-4"}`}>
               {CALIFORNIA_CITIES.map((c) => {
                 const active = c.id === selectedCityId;
                 return (
@@ -247,7 +247,7 @@ export function CityView({ device = "full" }) {
         <div className={`grid gap-7 ${isMob || isTab ? "grid-cols-1" : "grid-cols-12 items-stretch"}`}>
           {/* Left: City Headline + Copy + Reviews */}
           <div className={`flex flex-col justify-between gap-5 ${isMob || isTab ? "" : "col-span-7"}`}>
-            <div>
+            <div data-hero-copy>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-mono text-[10.5px] font-medium uppercase tracking-wider text-panda-blueInk">
                 Home / Locations / California / Los Angeles
@@ -356,7 +356,7 @@ export function CityView({ device = "full" }) {
           </div>
 
           {/* Right: Live Coverage Dark Panel */}
-          <div className={`flex flex-col ${isMob || isTab ? "" : "col-span-5"}`}>
+          <div data-hero-card className={`flex flex-col ${isMob || isTab ? "" : "col-span-5"}`}>
             <div className="flex flex-1 flex-col justify-between rounded-[20px] bg-[#181D27] p-5 sm:p-6 text-white shadow-[0_14px_36px_rgba(17,19,23,0.16)]">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-[10.5px] font-medium uppercase tracking-wider text-panda-blue100">

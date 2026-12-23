@@ -21,14 +21,24 @@ export default function HomeView({ device = "full" }) {
   const [eeatExpanded, setEeatExpanded] = useState(false);
   const [eeatTab, setEeatTab] = useState("pricing");
   const [svcFilter, setSvcFilter] = useState("All");
+  const [selectedToast, setSelectedToast] = useState("");
   const [openFaq, setOpenFaq] = useState(0);
 
-  const eeatBodyRef = useRef(null);
+  const estimatorRef = useRef(null);
+  const eeatWrapRef = useRef(null);
+  const eeatInnerRef = useRef(null);
 
   const catObj = HOME_DATA.categories.find((c) => c.id === catId) || HOME_DATA.categories[0];
   const vehObj = HOME_DATA.vehicles.find((v) => v.id === vehicle) || HOME_DATA.vehicles[0];
-  const estPrice = Math.round(catObj.base * vehObj.mult);
-  const serviceOptions = HOME_DATA.servicesByCategory[catId] || HOME_DATA.servicesByCategory.detailing;
+  const catalogMatch = HOME_DATA.servicesCatalog.find((s) => s.name === service);
+  const basePrice = catalogMatch ? parseInt(catalogMatch.price.replace(/[^0-9]/g, ""), 10) : catObj.base;
+  const estPrice = Math.round(basePrice * vehObj.mult);
+  const serviceOptions = Array.from(
+    new Set([
+      ...(HOME_DATA.servicesByCategory[catId] || HOME_DATA.servicesByCategory.detailing),
+      ...(catalogMatch ? [catalogMatch.name] : []),
+    ])
+  );
 
   function handleCategoryChange(nextId) {
     setCatId(nextId);
@@ -36,18 +46,29 @@ export default function HomeView({ device = "full" }) {
     if (list.length) setService(list[0]);
   }
 
-  // Smooth GSAP height tween for chunked Read More / Show Less copy
+  // True GSAP liquid height tween for Read More / Show Less (matching pandahub-car-detailing-report!)
   useEffect(() => {
-    const el = eeatBodyRef.current;
-    if (!el) return;
+    const wrap = eeatWrapRef.current;
+    const inner = eeatInnerRef.current;
+    if (!wrap || !inner) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) return;
-    gsap.fromTo(
-      el,
-      { opacity: 0.72, y: 4 },
-      { opacity: 1, y: 0, duration: 0.28, ease: "power2.out", overwrite: true }
-    );
+    const collapsedH = 72;
+    const targetH = eeatExpanded ? inner.scrollHeight : Math.min(collapsedH, inner.scrollHeight);
+    gsap.to(wrap, {
+      height: targetH,
+      duration: reduced ? 0 : 0.42,
+      ease: "power3.inOut",
+      overwrite: true,
+    });
   }, [eeatExpanded, eeatTab]);
+
+  function handleSelectCatalogService(item) {
+    setCatId("detailing");
+    setService(item.name);
+    setSelectedToast(`Loaded ${item.name} (${item.price}) into your booking estimator`);
+    estimatorRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    setTimeout(() => setSelectedToast(""), 3500);
+  }
 
   const activeChunk = HOME_DATA.eeatChunks.find((c) => c.id === eeatTab) || HOME_DATA.eeatChunks[0];
   const filteredServices =
@@ -63,7 +84,7 @@ export default function HomeView({ device = "full" }) {
           <div className={`grid gap-7 ${isMob || isTab ? "grid-cols-1" : "grid-cols-12 items-stretch"}`}>
             {/* LEFT: Headline + Smart Booking Estimator */}
             <div className={`flex flex-col justify-between gap-4 ${isMob || isTab ? "" : "col-span-7"}`}>
-              <div>
+              <div data-hero-copy>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-panda-amber50 px-3 py-1 font-mono text-[10.5px] font-medium uppercase tracking-wider text-panda-amberInk">
                   <Star className="h-3 w-3 fill-current" /> 4.9 average from 12,400 verified jobs
@@ -93,7 +114,15 @@ export default function HomeView({ device = "full" }) {
               </p>
 
               {/* Smart Booking Estimator Card */}
-              <div className="mt-5 rounded-[18px] border border-panda-line bg-white p-4 sm:p-5 shadow-[0_10px_28px_rgba(17,19,23,0.06)]">
+              <div ref={estimatorRef} className="mt-5 rounded-[18px] border border-panda-line bg-white p-4 sm:p-5 shadow-[0_10px_28px_rgba(17,19,23,0.06)]">
+                {selectedToast && (
+                  <div className="mb-3 flex items-center justify-between gap-2 rounded-[10px] border border-panda-blue100 bg-panda-blue50 px-3 py-2 text-[12px] font-medium text-panda-blueInk">
+                    <span className="inline-flex items-center gap-1.5">
+                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+                      {selectedToast}
+                    </span>
+                  </div>
+                )}
                 {/* 4 Icon-Anchored Category Tiles */}
                 <div className={`grid gap-2.5 ${isMob ? "grid-cols-2" : "grid-cols-4"}`}>
                   {HOME_DATA.categories.map((cat, idx) => {
@@ -261,7 +290,7 @@ export default function HomeView({ device = "full" }) {
             </div>
 
             {/* RIGHT: Interactive Tabbed Editorial Visual Showcase (Flush equal height!) */}
-            <div className={`flex flex-col ${isMob || isTab ? "" : "col-span-5"}`}>
+            <div data-hero-card className={`flex flex-col ${isMob || isTab ? "" : "col-span-5"}`}>
               <div className="flex flex-1 flex-col justify-between rounded-[18px] border border-panda-line bg-panda-panel p-4">
                 <div className="flex flex-wrap items-center gap-1.5">
                   {[
@@ -285,7 +314,7 @@ export default function HomeView({ device = "full" }) {
                 </div>
 
                 {/* Editorial Photo Frame */}
-                <div className="relative mt-3.5 overflow-hidden rounded-[14px] bg-panda-dark">
+                <div data-hero-image className="relative mt-3.5 overflow-hidden rounded-[14px] bg-panda-dark">
                   <img
                     src={visualTab === "pros-map" ? "/images/ceramic-macro.jpg" : "/images/hero-detailing.jpg"}
                     alt="Panda Hub Certified mobile driveway car detailing"
@@ -353,7 +382,7 @@ export default function HomeView({ device = "full" }) {
           </div>
 
           {/* 4-CARD ICON-ANCHORED INTERACTIVE KPI BAR (Floating Cursor-Proximity Trend Popover!) */}
-          <div className={`mt-7 grid gap-3.5 ${isMob ? "grid-cols-1" : isTab ? "grid-cols-2" : "grid-cols-4"}`}>
+          <div data-reveal-grid className={`mt-7 grid gap-3.5 ${isMob ? "grid-cols-1" : isTab ? "grid-cols-2" : "grid-cols-4"}`}>
             {HOME_DATA.kpis.map((kpi, idx) => {
               const isOpen = activeKpi === kpi.id;
               const KpiIcon = [CheckCircle2, ShieldCheck, MapPin, Clock][idx % 4];
@@ -438,14 +467,21 @@ export default function HomeView({ device = "full" }) {
               )}
             </div>
 
-            <div ref={eeatBodyRef} className="mt-3">
-              <p
-                className={`text-justify text-[14px] leading-[1.68] text-panda-ink2 ${
-                  !eeatExpanded ? "line-clamp-3 read-more-fade-mask" : ""
-                }`}
-              >
-                {activeChunk.body}
-              </p>
+            <div
+              ref={eeatWrapRef}
+              style={{ height: 72 }}
+              className={`mt-3 overflow-hidden ${!eeatExpanded ? "read-more-fade-mask" : ""}`}
+            >
+              <div ref={eeatInnerRef} className="space-y-3">
+                <p className="text-justify text-[14px] leading-[1.68] text-panda-ink2">
+                  {activeChunk.body}
+                </p>
+                {activeChunk.more && (
+                  <p className="text-justify text-[14px] leading-[1.68] text-panda-ink2">
+                    {activeChunk.more}
+                  </p>
+                )}
+              </div>
             </div>
 
             <button
@@ -472,7 +508,7 @@ export default function HomeView({ device = "full" }) {
               <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-panda-blueInk">
                 SERVICES CATALOG
               </span>
-              <h2 className="mt-1 text-[26px] font-normal text-panda-ink">
+              <h2 data-mask-heading className="mt-1 text-[26px] font-normal text-panda-ink">
                 Every Car Detailing Service in One Place
               </h2>
             </div>
@@ -495,37 +531,53 @@ export default function HomeView({ device = "full" }) {
             </div>
           </div>
 
-          <div className={`mt-5 grid gap-4 ${isMob ? "grid-cols-1" : isTab ? "grid-cols-2" : "grid-cols-3"}`}>
-            {filteredServices.map((item) => (
-              <div
-                key={item.name}
-                className="card-lift flex flex-col justify-between rounded-[16px] border border-panda-line bg-white p-5"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-full bg-panda-blue50 px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-panda-blueInk">
-                      {item.cat}
-                    </span>
-                    <span className="font-mono text-[11px] text-panda-muted">{item.duration}</span>
-                  </div>
-                  <h3 className="mt-3 text-[16px] font-medium text-panda-ink">{item.name}</h3>
-                  <p className="mt-1.5 text-justify text-[13px] leading-[1.6] text-panda-ink2">
-                    {item.desc}
-                  </p>
-                </div>
-                <div className="mt-4 flex items-center justify-between border-t border-panda-line pt-3">
+          <div data-reveal-grid className={`mt-5 grid gap-4 ${isMob ? "grid-cols-1" : isTab ? "grid-cols-2" : "grid-cols-3"}`}>
+            {filteredServices.map((item) => {
+              const isSelected = service === item.name;
+              return (
+                <div
+                  key={item.name}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => handleSelectCatalogService(item)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      handleSelectCatalogService(item);
+                    }
+                  }}
+                  className={`card-lift group flex cursor-pointer flex-col justify-between rounded-[16px] border bg-white p-5 text-left transition ${
+                    isSelected ? "border-panda-blue ring-2 ring-panda-blue100" : "border-panda-line"
+                  }`}
+                >
                   <div>
-                    <span className="text-[18px] font-medium text-panda-ink">{item.price}</span>
-                    <span className="ml-1.5 text-[11.5px] text-panda-muted">
-                      | {item.pros} certified pros
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="rounded-full bg-panda-blue50 px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-panda-blueInk">
+                        {item.cat}
+                      </span>
+                      <span className="font-mono text-[11px] text-panda-muted">{item.duration}</span>
+                    </div>
+                    <h3 className="mt-3 text-[16px] font-medium text-panda-ink transition group-hover:text-panda-blueInk">
+                      {item.name}
+                    </h3>
+                    <p className="mt-1.5 text-justify text-[13px] leading-[1.6] text-panda-ink2">
+                      {item.desc}
+                    </p>
+                  </div>
+                  <div className="mt-4 flex items-center justify-between border-t border-panda-line pt-3">
+                    <div>
+                      <span className="text-[18px] font-medium text-panda-ink">{item.price}</span>
+                      <span className="ml-1.5 text-[11.5px] text-panda-muted">
+                        | {item.pros} certified pros
+                      </span>
+                    </div>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-panda-blue50 px-3 py-1 text-[12px] font-medium text-panda-blueInk transition group-hover:bg-panda-blue group-hover:text-white">
+                      <Sparkles className="h-3.5 w-3.5" /> {isSelected ? "Selected" : "Book"}
                     </span>
                   </div>
-                  <span className="inline-flex items-center gap-1 text-[12.5px] font-medium text-panda-blueInk">
-                    <Sparkles className="h-3.5 w-3.5" /> Book
-                  </span>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           {/* 1-Open-State Smooth FAQ Accordion */}

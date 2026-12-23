@@ -60,7 +60,7 @@ export function BlogHubView({ device = "full" }) {
           </div>
 
           {/* 4-Column Full-Width Topic Tree Clusters */}
-          <div className={`mt-6 grid gap-3.5 ${isMob ? "grid-cols-1" : isTab ? "grid-cols-2" : "grid-cols-4"}`}>
+          <div data-reveal-grid className={`mt-6 grid gap-3.5 ${isMob ? "grid-cols-1" : isTab ? "grid-cols-2" : "grid-cols-4"}`}>
             {BLOG_CLUSTERS.map((cl) => {
               const active = cl.id === clusterId;
               return (
@@ -116,24 +116,27 @@ export function BlogHubView({ device = "full" }) {
           </div>
         </div>
 
-        {/* 4-Column Editorial Guide Cards with real detailing photography */}
-        <div className={`mt-7 grid gap-4 ${isMob ? "grid-cols-1" : isTab ? "grid-cols-2" : "grid-cols-4"}`}>
+        {/* 4-Column Editorial Guide Cards with real detailing photography (Clickable!) */}
+        <div data-reveal-grid className={`mt-7 grid gap-4 ${isMob ? "grid-cols-1" : isTab ? "grid-cols-2" : "grid-cols-4"}`}>
           {BLOG_POSTS_GRID.map((post) => (
-            <article
+            <a
               key={post.title}
-              className="card-lift flex flex-col overflow-hidden rounded-[16px] border border-panda-line bg-white"
+              href="https://www.pandahub.com/blog"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="card-lift group flex flex-col overflow-hidden rounded-[16px] border border-panda-line bg-white"
             >
               <img
                 src={post.image}
                 alt={post.title}
-                className="h-[146px] w-full object-cover"
+                className="h-[146px] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
               />
               <div className="flex flex-1 flex-col justify-between p-4">
                 <div>
                   <span className="font-mono text-[10px] font-medium uppercase tracking-wider text-panda-blueInk">
                     {post.tag}
                   </span>
-                  <h2 className="mt-1.5 text-[15.5px] font-medium leading-snug text-panda-ink">
+                  <h2 className="mt-1.5 text-[15.5px] font-medium leading-snug text-panda-ink transition group-hover:text-panda-blueInk">
                     {post.title}
                   </h2>
                   <p className="mt-1.5 text-justify text-[12.5px] leading-[1.55] text-panda-ink2">
@@ -144,7 +147,7 @@ export function BlogHubView({ device = "full" }) {
                   {post.meta}
                 </div>
               </div>
-            </article>
+            </a>
           ))}
         </div>
 
@@ -226,7 +229,7 @@ export function BlogPostView({ device = "full" }) {
           <div className={`grid gap-7 ${isMob || isTab ? "grid-cols-1" : "grid-cols-12 items-stretch"}`}>
             {/* Left Editorial Summary */}
             <div className={`flex flex-col justify-between gap-5 ${isMob || isTab ? "" : "col-span-7"}`}>
-              <div>
+              <div data-hero-copy>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="rounded-full bg-panda-blue px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-white">
                   {tpl.badge}
@@ -300,7 +303,7 @@ export function BlogPostView({ device = "full" }) {
             </div>
 
             {/* Right White Interactive Checklist Card */}
-            <div className={isMob || isTab ? "" : "col-span-5"}>
+            <div data-hero-card className={isMob || isTab ? "" : "col-span-5"}>
               <div className="rounded-[18px] bg-white p-5 text-panda-ink shadow-md">
                 <div className="flex items-center justify-between gap-2">
                   <div>
@@ -448,7 +451,7 @@ export function AboutView({ device = "full" }) {
           </div>
 
           {/* 4 Live KPI Cards with distinct authentic micro-visuals matching Figma */}
-          <div className={`mt-6 grid gap-3.5 ${isMob ? "grid-cols-1" : isTab ? "grid-cols-2" : "grid-cols-4"}`}>
+          <div data-reveal-grid className={`mt-6 grid gap-3.5 ${isMob ? "grid-cols-1" : isTab ? "grid-cols-2" : "grid-cols-4"}`}>
             {ABOUT_DATA.liveStats.map((st, idx) => (
               <div
                 key={st.label}
@@ -465,10 +468,11 @@ export function AboutView({ device = "full" }) {
                   <ArrowSparkline className="mt-3 h-8 w-full" stroke="#48A3FE" fill="#1667C2" />
                 )}
                 {idx === 1 && (
-                  <div className="mt-3 flex h-8 items-end gap-1.5">
+                  <div data-bar-chart className="mt-3 flex h-8 items-end gap-1.5">
                     {[38, 52, 46, 68, 60, 82, 74, 100].map((h, i) => (
                       <span
                         key={i}
+                        data-bar-col
                         style={{ height: `${h}%` }}
                         className="flex-1 rounded-[3px] bg-panda-blue/80"
                       />
@@ -662,14 +666,20 @@ export function ContactView({ device = "full" }) {
                 })}
               </div>
 
-              {/* 2x2 Icon-Anchored Quick Action Cards */}
+              {/* 2x2 Clickable Icon-Anchored Quick Action Cards */}
               <div className={`mt-4 grid gap-2.5 ${isMob ? "grid-cols-1" : "grid-cols-2"}`}>
                 {topic.actions.map((act, idx) => {
                   const ActIcon = [Calendar, XCircle, Truck, PlusCircle][idx % 4];
                   return (
-                    <div
+                    <button
                       key={act.title}
-                      className="flex flex-col justify-between rounded-[12px] border border-panda-line bg-white p-3.5"
+                      type="button"
+                      onClick={() =>
+                        setRouteResult(
+                          `${act.title}: ${act.note} (${act.badge}) | Handled directly by ${topic.team}.`
+                        )
+                      }
+                      className="flex flex-col justify-between rounded-[12px] border border-panda-line bg-white p-3.5 text-left transition hover:border-panda-blue hover:bg-panda-blue50/40"
                     >
                       <div className="flex items-center gap-2 text-[13.5px] font-medium text-panda-ink">
                         <ActIcon className="h-4 w-4 shrink-0 text-panda-blueInk" />
@@ -681,7 +691,7 @@ export function ContactView({ device = "full" }) {
                           {act.badge}
                         </span>
                       </div>
-                    </div>
+                    </button>
                   );
                 })}
               </div>
@@ -731,8 +741,8 @@ export function ContactView({ device = "full" }) {
                 <span className="text-[12.5px] text-panda-ink2">{hourObj.label}</span>
               </div>
 
-              {/* Interactive Hourly Bars */}
-              <div className="mt-4 rounded-[14px] border border-panda-line bg-white p-4">
+              {/* Interactive Hourly Bars with GSAP vertical rise choreography */}
+              <div data-bar-chart className="mt-4 rounded-[14px] border border-panda-line bg-white p-4">
                 <div className="flex h-[136px] items-end justify-between gap-1.5">
                   {CONTACT_DATA.hourlyReply.map((bar) => {
                     const active = bar.hr === selectedHour;
@@ -753,6 +763,7 @@ export function ContactView({ device = "full" }) {
                       >
                         <div className="flex h-[108px] w-full items-end justify-center">
                           <div
+                            data-bar-col
                             style={{ height: `${pct}%` }}
                             className={`w-full max-w-[26px] rounded-t-[6px] transition-all ${colorClass} ${
                               active

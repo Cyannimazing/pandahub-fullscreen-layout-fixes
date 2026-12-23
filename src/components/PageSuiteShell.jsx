@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { CheckCircle2, ChevronDown, ExternalLink, Monitor, Smartphone, Tablet } from "lucide-react";
 import { FULLSCREEN_FIX_AUDIT, PAGE_TABS, VIEWPORT_MODES } from "@/content/pages.mjs";
 import Header from "./Header";
 import Footer from "./Footer";
+import PageMotion from "./motion/PageMotion";
 import HomeView from "./HomeView";
 import { CityView, StateView } from "./StateCityViews";
 import { AboutView, BlogHubView, BlogPostView, ContactView } from "./BlogAboutContactViews";
@@ -14,24 +15,54 @@ export default function PageSuiteShell() {
   const [activePage, setActivePage] = useState("state");
   const [device, setDevice] = useState("full");
   const [auditOpen, setAuditOpen] = useState(false);
+  const [readProgress, setReadProgress] = useState(0);
 
-  const stageRef = useRef(null);
+  const tabRailRef = useRef(null);
+  const tabPillRef = useRef(null);
 
   const pageMeta = PAGE_TABS.find((p) => p.id === activePage) || PAGE_TABS[0];
   const vpMeta = VIEWPORT_MODES.find((v) => v.id === device) || VIEWPORT_MODES[0];
 
-  // Smooth page transition choreography on tab switch
+  // Live reading progress bar matching pandahub-car-detailing-report
   useEffect(() => {
-    const el = stageRef.current;
+    function onScroll() {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - window.innerHeight;
+      setReadProgress(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0);
+    }
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [activePage, device]);
+
+  // GSAP sliding highlight pill across the 7 Page Type buttons
+  function moveTabPill(id) {
+    const rail = tabRailRef.current;
+    const pill = tabPillRef.current;
+    if (!rail || !pill) return;
+    const el = rail.querySelector(`[data-page-tab="${id}"]`);
     if (!el) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) return;
-    gsap.fromTo(
-      el,
-      { opacity: 0.78, y: 8 },
-      { opacity: 1, y: 0, duration: 0.28, ease: "power2.out", overwrite: true }
-    );
-  }, [activePage, device]);
+    gsap.to(pill, {
+      x: el.offsetLeft,
+      width: el.offsetWidth,
+      height: el.offsetHeight,
+      opacity: 1,
+      duration: reduced ? 0 : 0.3,
+      ease: "power3.out",
+      overwrite: true,
+    });
+  }
+
+  useLayoutEffect(() => {
+    moveTabPill(activePage);
+  }, [activePage]);
+
+  useEffect(() => {
+    const onResize = () => moveTabPill(activePage);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, [activePage]);
 
   function renderPage() {
     switch (activePage) {
@@ -61,29 +92,40 @@ export default function PageSuiteShell() {
       {/* CENTERED PROTOTYPE SWITCHER BAR (Fixes Koray's left-pinned shell completely!) */}
       <div className="sticky top-0 z-50 border-b border-white/10 bg-[#181D27] text-white shadow-sm">
         <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6 xl:px-0">
-          {/* Left: Page Type Switcher with clean horizontal swipe */}
+          {/* Left: Page Type Switcher with GSAP sliding highlight pill */}
           <div className="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto no-scrollbar">
             <span className="shrink-0 font-mono text-[10.5px] font-medium uppercase tracking-wider text-panda-blue100">
               Panda Hub Page Types
             </span>
             <span className="text-white/25">|</span>
-            {PAGE_TABS.map((tab) => {
-              const active = tab.id === activePage;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setActivePage(tab.id)}
-                  className={`shrink-0 rounded-full px-3 py-1 text-[12px] font-medium transition ${
-                    active
-                      ? "bg-panda-blue text-white shadow-xs"
-                      : "bg-white/10 text-white/80 hover:bg-white/20 hover:text-white"
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
+            <div
+              ref={tabRailRef}
+              onMouseLeave={() => moveTabPill(activePage)}
+              className="relative flex items-center gap-1"
+            >
+              <span
+                ref={tabPillRef}
+                aria-hidden="true"
+                className="pointer-events-none absolute left-0 top-0 rounded-full bg-panda-blue opacity-0 shadow-xs"
+              />
+              {PAGE_TABS.map((tab) => {
+                const active = tab.id === activePage;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    data-page-tab={tab.id}
+                    onClick={() => setActivePage(tab.id)}
+                    onMouseEnter={() => moveTabPill(tab.id)}
+                    className={`relative z-10 shrink-0 rounded-full px-3 py-1 text-[12px] font-medium transition-colors ${
+                      active ? "text-white" : "text-white/80 hover:text-white"
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           {/* Right: Centered Viewport Preview Switcher */}
@@ -166,6 +208,13 @@ export default function PageSuiteShell() {
             </div>
           </div>
         )}
+        {/* Live Reading Progress Hairline */}
+        <div className="h-[2.5px] w-full bg-white/10">
+          <div
+            style={{ width: `${Math.round(readProgress * 100)}%` }}
+            className="h-full bg-gradient-to-r from-[#48A3FE] to-[#74BEFF] transition-[width] duration-150"
+          />
+        </div>
       </div>
 
       {/* CENTERED VIEWPORT STAGE (Zero left-pinning on Mobile, Tablet, Desktop, or 1920px+!) */}
@@ -181,8 +230,10 @@ export default function PageSuiteShell() {
           {/* Official Live pandahub.com Header (Non-overlapping inside switcher shell!) */}
           <Header embedded forceMobile={device === "mobile"} />
 
-          {/* Active Page Stage */}
-          <main ref={stageRef}>{renderPage()}</main>
+          {/* Active Page Stage with Full GSAP ScrollTrigger + Hero + Count-Up Choreography */}
+          <main>
+            <PageMotion key={`${activePage}-${device}`}>{renderPage()}</PageMotion>
+          </main>
 
           {/* Official Live pandahub.com 25-Link Footer (Zero Built by Cyril AI!) */}
           <Footer />

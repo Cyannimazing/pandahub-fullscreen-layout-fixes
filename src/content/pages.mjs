@@ -182,17 +182,20 @@ export const HOME_DATA = {
     {
       id: "pricing",
       label: "Pricing Logic",
-      body: "Every Panda Hub Certified detailer carries dedicated water, power, and commercial extraction tools directly to your driveway. Pricing is standardized across Panda X, Revive, and Black tiers based on vehicle size so you compare transparent upfront quotes before booking, with verified local customer reviews and same-day rescheduling across 46 cities.",
+      body: "Every Panda Hub Certified detailer carries dedicated purified water tanks, compact power units, pH-neutral shampoos, and commercial hot-water extraction tools directly to your home or workplace driveway. Pricing is standardized across Panda X, Revive, and Black tiers based on vehicle class (sedan, two-row SUV, or three-row SUV and truck) so you compare transparent upfront quotes before confirming a slot.",
+      more: "Unlike legacy auto shops that add surprise surcharges after drop-off, Panda Hub locks your package rate online before dispatch. Travel inside 25 miles is included at zero extra cost, optional condition add-ons like heavy pet hair extraction or engine bay degreasing are itemized cleanly up front, and members on Panda One save up to 25% across recurring seasonal bookings in 46 North American cities.",
     },
     {
       id: "vetting",
       label: "Vetting Standards",
-      body: "Before joining the network, every Panda Hub Partner completes a documented equipment audit, interior and paint-safety test, and background verification. Ongoing customer scores keep quality consistent across every state and city hub.",
+      body: "Before joining the platform, every Panda Hub Partner completes a documented commercial equipment audit, interior fabric and matte leather safety test, paint-safe two-bucket wash inspection, and background verification. Only top-scoring local operators earn the Panda Hub Certified badge displayed on city and state coverage pages.",
+      more: "Quality monitoring continues after every appointment through verified customer photo reviews, on-time arrival tracking, and median response audits. Detailers who maintain 4.8+ verified ratings receive priority dispatch across high-demand neighborhoods in Los Angeles, Toronto, Austin, Miami, and San Diego.",
     },
     {
       id: "guarantee",
       label: "Quality Guarantee",
-      body: "Bookings carry zero upfront deposit until your Panda Hub Certified detailer accepts the slot. Travel inside 25 miles is included at no extra cost, and customers can rebook or request a touch-up review within 48 hours.",
+      body: "Every booking carries zero upfront deposit until your Panda Hub Certified detailer formally accepts the appointment window. If weather shifts or your plans change, you can move or cancel your booking directly from your customer dashboard at zero fee over 24 hours ahead.",
+      more: "After completion, every Panda X, Revive, and Black detail is backed by the 48-hour Panda Hub Quality Guarantee and dedicated human support Mon through Sat from 08:00 to 20:00. If any seam, glass panel, or carpet section falls short of the published checklist, our quality assurance team coordinates a priority touch-up review at no additional cost.",
     },
   ],
   servicesCatalog: [
