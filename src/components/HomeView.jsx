@@ -5,6 +5,7 @@ import { gsap } from "gsap";
 import { ArrowRight, Check, CheckCircle2, ChevronDown, Clock, Info, MapPin, ShieldCheck, Sparkles, Star, Truck, Zap } from "lucide-react";
 import { HOME_DATA } from "@/content/pages.mjs";
 import ArrowSparkline from "./ArrowSparkline";
+import CustomSelect from "./CustomSelect";
 
 export default function HomeView({ device = "full" }) {
   const isMob = device === "mobile";
@@ -125,26 +126,16 @@ export default function HomeView({ device = "full" }) {
                   })}
                 </div>
 
-                {/* Service / City / Date Inputs */}
+                {/* Service / City / Date Inputs (Custom Panda Hub dropdowns - zero ugly native select!) */}
                 <div className={`mt-3 grid gap-2.5 ${isMob ? "grid-cols-1" : "grid-cols-3"}`}>
-                  <label className="rounded-[10px] border border-panda-line bg-panda-panel px-3 py-2">
-                    <span className="block font-mono text-[10px] font-medium uppercase tracking-wider text-panda-muted">
-                      Service
-                    </span>
-                    <select
-                      value={service}
-                      onChange={(e) => setService(e.target.value)}
-                      className="mt-0.5 w-full bg-transparent text-[13.5px] font-medium text-panda-ink focus:outline-none"
-                    >
-                      {serviceOptions.map((opt) => (
-                        <option key={opt} value={opt}>
-                          {opt}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
+                  <CustomSelect
+                    label="Service"
+                    value={service}
+                    options={serviceOptions}
+                    onChange={setService}
+                  />
 
-                  <label className="rounded-[10px] border border-panda-line bg-panda-panel px-3 py-2">
+                  <label className="rounded-[10px] border border-panda-line bg-panda-panel px-3 py-2 transition focus-within:border-panda-blue focus-within:bg-white focus-within:ring-2 focus-within:ring-panda-blue100">
                     <span className="block font-mono text-[10px] font-medium uppercase tracking-wider text-panda-muted">
                       City or ZIP
                     </span>
@@ -156,20 +147,12 @@ export default function HomeView({ device = "full" }) {
                     />
                   </label>
 
-                  <label className="rounded-[10px] border border-panda-line bg-panda-panel px-3 py-2">
-                    <span className="block font-mono text-[10px] font-medium uppercase tracking-wider text-panda-muted">
-                      Date
-                    </span>
-                    <select
-                      value={date}
-                      onChange={(e) => setDate(e.target.value)}
-                      className="mt-0.5 w-full bg-transparent text-[13.5px] font-medium text-panda-ink focus:outline-none"
-                    >
-                      <option value="Today">Today</option>
-                      <option value="Tomorrow">Tomorrow</option>
-                      <option value="This weekend">This weekend</option>
-                    </select>
-                  </label>
+                  <CustomSelect
+                    label="Date"
+                    value={date}
+                    options={["Today", "Tomorrow", "This weekend"]}
+                    onChange={setDate}
+                  />
                 </div>
 
                 {/* Vehicle Selector + Popular Chips */}
