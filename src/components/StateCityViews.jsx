@@ -47,17 +47,35 @@ export function StateView({ device = "full" }) {
                 Mobile Car Detailing in California
               </h1>
 
-              <div className="mt-3 flex flex-wrap gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-panda-blue100 bg-panda-blue50 px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-blueInk">
-                  <ShieldCheck className="h-3.5 w-3.5" /> 240 Certified Pros
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-panda-amber50 px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-amberInk">
-                  <Star className="h-3 w-3 fill-current" /> 4.9 from 3,820 reviews
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-panda-greenTint px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-green">
-                  <MapPin className="h-3.5 w-3.5" /> 31 California cities
-                </span>
-              </div>
+              {/* 3 California Badges: single-row sideways swipe + 6-stop Mirage Fade on Mobile! */}
+              {isMob ? (
+                <div className="relative mt-3">
+                  <div className="no-scrollbar flex flex-nowrap items-center gap-2 overflow-x-auto pr-14">
+                    <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-panda-blue100 bg-panda-blue50 px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-blueInk">
+                      <ShieldCheck className="h-3.5 w-3.5" /> 240 Certified Pros
+                    </span>
+                    <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-panda-amber50 px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-amberInk">
+                      <Star className="h-3 w-3 fill-current" /> 4.9 from 3,820 reviews
+                    </span>
+                    <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-panda-greenTint px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-green">
+                      <MapPin className="h-3.5 w-3.5" /> 31 California cities
+                    </span>
+                  </div>
+                  <div className="mirage-fade-white pointer-events-none absolute inset-y-0 right-0 w-14" />
+                </div>
+              ) : (
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-panda-blue100 bg-panda-blue50 px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-blueInk">
+                    <ShieldCheck className="h-3.5 w-3.5" /> 240 Certified Pros
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-panda-amber50 px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-amberInk">
+                    <Star className="h-3 w-3 fill-current" /> 4.9 from 3,820 reviews
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-panda-greenTint px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-green">
+                    <MapPin className="h-3.5 w-3.5" /> 31 California cities
+                  </span>
+                </div>
+              )}
 
               <p className="mt-3.5 text-justify text-[14px] leading-[1.64] text-panda-ink2">
                 Mobile car wash and detailing in California is carried out at your address by 240
@@ -79,13 +97,13 @@ export function StateView({ device = "full" }) {
                   </span>
                 </div>
 
-                <div className="mt-2.5 grid grid-cols-4 gap-1.5">
+                <div className={`mt-2.5 grid gap-2 ${isMob ? "grid-cols-2" : "grid-cols-4"}`}>
                   {STATE_SERVICES.map((s) => (
                     <button
                       key={s.id}
                       type="button"
                       onClick={() => setSvcId(s.id)}
-                      className={`rounded-[9px] px-2 py-2 text-[12px] font-medium transition ${
+                      className={`whitespace-nowrap rounded-[9px] px-2.5 py-2 text-[12.5px] font-medium transition ${
                         s.id === svcId
                           ? "bg-[#181D27] text-white"
                           : "border border-panda-line bg-white text-panda-ink2 hover:border-panda-blue"
@@ -120,12 +138,12 @@ export function StateView({ device = "full" }) {
                       {svc.label}, {vehicle.toLowerCase()} | Typical range {svc.range}
                     </div>
                   </div>
-                  <div className="flex gap-2">
+                  <div className={isMob ? "grid w-full grid-cols-2 gap-2" : "flex gap-2"}>
                     <a
                       href="https://www.pandahub.com/state/california"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="rounded-[10px] bg-panda-blue px-4 py-2.5 text-[13px] font-medium text-white shadow-xs transition hover:bg-[#3695F5]"
+                      className="rounded-[10px] bg-panda-blue px-4 py-2.5 text-center text-[13px] font-medium text-white shadow-xs transition hover:bg-[#3695F5]"
                     >
                       Show {city.pros} pros
                     </a>
@@ -133,7 +151,7 @@ export function StateView({ device = "full" }) {
                       href="https://www.pandahub.com/book"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="rounded-[10px] border border-panda-line2 bg-white px-4 py-2.5 text-[13px] font-medium text-panda-ink transition hover:border-panda-blue"
+                      className="rounded-[10px] border border-panda-line2 bg-white px-4 py-2.5 text-center text-[13px] font-medium text-panda-ink transition hover:border-panda-blue"
                     >
                       Book detail
                     </a>
@@ -273,17 +291,34 @@ export function CityView({ device = "full" }) {
               Mobile Car Detailing in {dist.name}
             </h1>
 
-            <div className="mt-3 flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-panda-blue px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-white">
-                from ${dist.from}
-              </span>
-              <span className="rounded-full border border-panda-line bg-panda-panel px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-ink">
-                {dist.pros} Panda Hub Certified Pros
-              </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-panda-amber50 px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-amberInk">
-                <Star className="h-3 w-3 fill-current" /> 4.9 from 1,240 reviews
-              </span>
-            </div>
+            {isMob ? (
+              <div className="relative mt-3">
+                <div className="no-scrollbar flex flex-nowrap items-center gap-2 overflow-x-auto pr-14">
+                  <span className="shrink-0 whitespace-nowrap rounded-full bg-panda-blue px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-white">
+                    from ${dist.from}
+                  </span>
+                  <span className="shrink-0 whitespace-nowrap rounded-full border border-panda-line bg-panda-panel px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-ink">
+                    {dist.pros} Panda Hub Certified Pros
+                  </span>
+                  <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-panda-amber50 px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-amberInk">
+                    <Star className="h-3 w-3 fill-current" /> 4.9 from 1,240 reviews
+                  </span>
+                </div>
+                <div className="mirage-fade-white pointer-events-none absolute inset-y-0 right-0 w-14" />
+              </div>
+            ) : (
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <span className="rounded-full bg-panda-blue px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-white">
+                  from ${dist.from}
+                </span>
+                <span className="rounded-full border border-panda-line bg-panda-panel px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-ink">
+                  {dist.pros} Panda Hub Certified Pros
+                </span>
+                <span className="inline-flex items-center gap-1 rounded-full bg-panda-amber50 px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-amberInk">
+                  <Star className="h-3 w-3 fill-current" /> 4.9 from 1,240 reviews
+                </span>
+              </div>
+            )}
 
             <p className="mt-3.5 text-justify text-[14.5px] leading-[1.66] text-panda-ink2">
               Mobile car detailing in {dist.name} is delivered directly to your home or workplace by{" "}
@@ -292,30 +327,41 @@ export function CityView({ device = "full" }) {
               first reply is {dist.reply}, and next available driveway slot opens {dist.slot}.
             </p>
 
-            {/* District Selector Chips */}
+            {/* District Selector Chips (Single-row Mirage Fade on Mobile!) */}
             <div className="mt-5">
               <div className="font-mono text-[10px] font-medium uppercase tracking-wider text-panda-muted">
                 Pick a Los Angeles district
               </div>
-              <div className="mt-2 flex flex-wrap gap-2">
-                {LA_DISTRICTS.map((d) => {
-                  const active = d.id === districtId;
-                  return (
-                    <button
-                      key={d.id}
-                      type="button"
-                      onClick={() => setDistrictId(d.id)}
-                      className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[12.5px] font-medium transition ${
-                        active
-                          ? "border-panda-blue bg-[#181D27] text-white"
-                          : "border-panda-line bg-panda-panel text-panda-ink2 hover:border-panda-blue"
-                      }`}
-                    >
-                      <MapPin className="h-3.5 w-3.5" />
-                      {d.name} ({d.pros})
-                    </button>
-                  );
-                })}
+              <div className="relative mt-2">
+                <div
+                  className={
+                    isMob
+                      ? "no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pr-14"
+                      : "flex flex-wrap gap-2"
+                  }
+                >
+                  {LA_DISTRICTS.map((d) => {
+                    const active = d.id === districtId;
+                    return (
+                      <button
+                        key={d.id}
+                        type="button"
+                        onClick={() => setDistrictId(d.id)}
+                        className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-[12.5px] font-medium transition ${
+                          active
+                            ? "border-panda-blue bg-[#181D27] text-white"
+                            : "border-panda-line bg-panda-panel text-panda-ink2 hover:border-panda-blue"
+                        }`}
+                      >
+                        <MapPin className="h-3.5 w-3.5" />
+                        {d.name} ({d.pros})
+                      </button>
+                    );
+                  })}
+                </div>
+                {isMob && (
+                  <div className="mirage-fade-white pointer-events-none absolute inset-y-0 right-0 w-14" />
+                )}
               </div>
             </div>
             </div>

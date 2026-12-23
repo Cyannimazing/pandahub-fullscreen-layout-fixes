@@ -608,17 +608,28 @@ export function ContactView({ device = "full" }) {
   return (
     <div className="bg-white py-8 lg:py-10">
       <div className={`mx-auto max-w-[1280px] ${getPad(device)}`}>
-        {/* FIXED TOP STATUS PILLS (Safe top clearance - zero navbar clipping!) */}
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-full bg-panda-greenTint px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-green">
-            Replies in under 2 h
-          </span>
-          <span className="rounded-full bg-panda-blue50 px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-blueInk">
-            78% solved on first reply
-          </span>
-          <span className="rounded-full border border-panda-line bg-panda-panel px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-ink2">
-            Mon to Sat 08:00 - 20:00 | Real support team
-          </span>
+        {/* FIXED TOP STATUS PILLS (Single-row Mirage Fade on Mobile!) */}
+        <div className="relative">
+          <div
+            className={
+              isMob
+                ? "no-scrollbar flex flex-nowrap items-center gap-2 overflow-x-auto pr-14"
+                : "flex flex-wrap items-center gap-2"
+            }
+          >
+            <span className="shrink-0 whitespace-nowrap rounded-full bg-panda-greenTint px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-green">
+              Replies in under 2 h
+            </span>
+            <span className="shrink-0 whitespace-nowrap rounded-full bg-panda-blue50 px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-blueInk">
+              78% solved on first reply
+            </span>
+            <span className="shrink-0 whitespace-nowrap rounded-full border border-panda-line bg-panda-panel px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-ink2">
+              Mon to Sat 08:00 - 20:00 | Real support team
+            </span>
+          </div>
+          {isMob && (
+            <div className="mirage-fade-white pointer-events-none absolute inset-y-0 right-0 w-14" />
+          )}
         </div>
 
         <div className="mt-5">
@@ -649,28 +660,39 @@ export function ContactView({ device = "full" }) {
                 </span>
               </div>
 
-              {/* Topic Selector Pills */}
-              <div className="mt-3 flex flex-wrap gap-2">
-                {CONTACT_DATA.topics.map((t) => {
-                  const active = t.id === topicId;
-                  return (
-                    <button
-                      key={t.id}
-                      type="button"
-                      onClick={() => {
-                        setTopicId(t.id);
-                        setRouteResult("");
-                      }}
-                      className={`rounded-full px-3.5 py-1.5 text-[12.5px] font-medium transition ${
-                        active
-                          ? "bg-panda-blue text-white shadow-xs"
-                          : "border border-panda-line bg-white text-panda-ink2 hover:border-panda-blue"
-                      }`}
-                    >
-                      {t.label}
-                    </button>
-                  );
-                })}
+              {/* Topic Selector Pills (Single-row Mirage Fade on Mobile!) */}
+              <div className="relative mt-3">
+                <div
+                  className={
+                    isMob
+                      ? "no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pr-14"
+                      : "flex flex-wrap gap-2"
+                  }
+                >
+                  {CONTACT_DATA.topics.map((t) => {
+                    const active = t.id === topicId;
+                    return (
+                      <button
+                        key={t.id}
+                        type="button"
+                        onClick={() => {
+                          setTopicId(t.id);
+                          setRouteResult("");
+                        }}
+                        className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[12.5px] font-medium transition ${
+                          active
+                            ? "bg-panda-blue text-white shadow-xs"
+                            : "border border-panda-line bg-white text-panda-ink2 hover:border-panda-blue"
+                        }`}
+                      >
+                        {t.label}
+                      </button>
+                    );
+                  })}
+                </div>
+                {isMob && (
+                  <div className="mirage-fade-panel pointer-events-none absolute inset-y-0 right-0 w-14" />
+                )}
               </div>
 
               {/* 2x2 Clickable Icon-Anchored Quick Action Cards */}
@@ -803,8 +825,8 @@ export function ContactView({ device = "full" }) {
                 </div>
               </div>
 
-              {/* 3 Icon-Anchored Summary Stats */}
-              <div className="mt-4 grid grid-cols-3 gap-2.5">
+              {/* 3 Icon-Anchored Summary Stats (1-col stack on Mobile so nothing crushes!) */}
+              <div className={`mt-4 grid gap-2.5 ${isMob ? "grid-cols-1" : "grid-cols-3"}`}>
                 {[
                   [Zap, "10:00", "Fastest hour (41m)"],
                   [CheckCircle2, "78%", "Solved first reply"],

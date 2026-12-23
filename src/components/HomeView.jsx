@@ -87,14 +87,23 @@ export default function HomeView({ device = "full" }) {
             {/* LEFT: Headline + Smart Booking Estimator */}
             <div className={`flex flex-col justify-between gap-4 ${isMob || isTab ? "" : "col-span-7"}`}>
               <div data-hero-copy>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-panda-amber50 px-3 py-1 font-mono text-[10.5px] font-medium uppercase tracking-wider text-panda-amberInk">
-                  <Star className="h-3 w-3 fill-current" /> 4.9 average from 12,400 verified jobs
-                </span>
-                {!isMob && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-panda-greenTint px-3 py-1 font-mono text-[10.5px] font-medium uppercase tracking-wider text-panda-green">
+              <div className="relative">
+                <div
+                  className={
+                    isMob
+                      ? "no-scrollbar flex flex-nowrap items-center gap-2 overflow-x-auto pr-14"
+                      : "flex flex-wrap items-center gap-2"
+                  }
+                >
+                  <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-panda-amber50 px-3 py-1 font-mono text-[10.5px] font-medium uppercase tracking-wider text-panda-amberInk">
+                    <Star className="h-3 w-3 fill-current" /> 4.9 average from 12,400 verified jobs
+                  </span>
+                  <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-panda-greenTint px-3 py-1 font-mono text-[10.5px] font-medium uppercase tracking-wider text-panda-green">
                     <ShieldCheck className="h-3.5 w-3.5" /> Panda Hub Certified Pros
                   </span>
+                </div>
+                {isMob && (
+                  <div className="mirage-fade-white pointer-events-none absolute inset-y-0 right-0 w-14" />
                 )}
               </div>
 
@@ -277,42 +286,67 @@ export default function HomeView({ device = "full" }) {
               </div>
 
               </div>
-              {/* Trust Strip */}
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[12px] text-panda-ink2">
-                <span className="inline-flex items-center gap-1.5">
-                  <Check className="h-3.5 w-3.5 text-panda-green" /> No deposit until a pro accepts
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Check className="h-3.5 w-3.5 text-panda-green" /> Free travel inside 25 miles
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Check className="h-3.5 w-3.5 text-panda-green" /> Rebook within 48 hours
-                </span>
+              {/* Trust Strip (Exact Figma pills + Single-row Mirage Fade on Mobile!) */}
+              <div className="relative">
+                <div
+                  className={
+                    isMob
+                      ? "no-scrollbar flex flex-nowrap items-center gap-2 overflow-x-auto pr-14 text-[12px] text-panda-ink2"
+                      : "flex flex-wrap items-center gap-2 text-[12px] text-panda-ink2"
+                  }
+                >
+                  {[
+                    "No deposit until a pro accepts",
+                    "Free travel inside 25 miles",
+                    "Rebook within 48 hours",
+                  ].map((item) => (
+                    <span
+                      key={item}
+                      className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-panda-line bg-panda-panel px-3 py-1"
+                    >
+                      <Check className="h-3.5 w-3.5 text-panda-green" /> {item}
+                    </span>
+                  ))}
+                </div>
+                {isMob && (
+                  <div className="mirage-fade-white pointer-events-none absolute inset-y-0 right-0 w-14" />
+                )}
               </div>
             </div>
 
             {/* RIGHT: Interactive Tabbed Editorial Visual Showcase (Flush equal height!) */}
             <div data-hero-card className={`flex flex-col ${isMob || isTab ? "" : "col-span-5"}`}>
               <div className="flex flex-1 flex-col justify-between rounded-[18px] border border-panda-line bg-panda-panel p-4">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {[
-                    ["before-after", "Before and after"],
-                    ["pros-map", "Pros on the map"],
-                    ["open-slots", "Open slots"],
-                  ].map(([id, label]) => (
-                    <button
-                      key={id}
-                      type="button"
-                      onClick={() => setVisualTab(id)}
-                      className={`rounded-full px-3 py-1.5 text-[12px] font-medium transition ${
-                        visualTab === id
-                          ? "border border-panda-line2 bg-white text-panda-ink shadow-xs"
-                          : "text-panda-muted hover:text-panda-ink"
-                      }`}
-                    >
-                      {label}
-                    </button>
-                  ))}
+                <div className="relative">
+                  <div
+                    className={
+                      isMob
+                        ? "no-scrollbar flex flex-nowrap items-center gap-1.5 overflow-x-auto pr-12"
+                        : "flex flex-wrap items-center gap-1.5"
+                    }
+                  >
+                    {[
+                      ["before-after", "Before and after"],
+                      ["pros-map", "Pros on the map"],
+                      ["open-slots", "Open slots"],
+                    ].map(([id, label]) => (
+                      <button
+                        key={id}
+                        type="button"
+                        onClick={() => setVisualTab(id)}
+                        className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-[12px] font-medium transition ${
+                          visualTab === id
+                            ? "border border-panda-line2 bg-white text-panda-ink shadow-xs"
+                            : "text-panda-muted hover:text-panda-ink"
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                  {isMob && (
+                    <div className="mirage-fade-panel pointer-events-none absolute inset-y-0 right-0 w-12" />
+                  )}
                 </div>
 
                 {/* Editorial Photo Frame */}
@@ -364,14 +398,18 @@ export default function HomeView({ device = "full" }) {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between gap-2 rounded-[10px] border border-panda-blue100 bg-panda-blue50 px-3 py-2.5">
+                  <div
+                    className={`flex gap-2 rounded-[10px] border border-panda-blue100 bg-panda-blue50 px-3 py-2.5 ${
+                      isMob ? "flex-col items-start" : "items-center justify-between"
+                    }`}
+                  >
                     <div>
                       <div className="text-[12.5px] font-medium text-panda-ink">
                         Marco R. | Panda Hub Certified
                       </div>
                       <div className="text-[11px] text-panda-ink2">4.9 rating (412 verified reviews)</div>
                     </div>
-                    <div className="text-right">
+                    <div className={isMob ? "flex items-center gap-2.5" : "text-right"}>
                       <div className="text-[13px] font-semibold text-panda-blueInk">from $119</div>
                       <div className="font-mono text-[9.5px] font-medium uppercase text-panda-green">
                         Today 2 PM
@@ -538,21 +576,32 @@ export default function HomeView({ device = "full" }) {
               </h2>
             </div>
 
-            <div className="flex flex-wrap gap-1.5">
-              {["All", "Detailing", "Interior", "Protection", "Specialty"].map((f) => (
-                <button
-                  key={f}
-                  type="button"
-                  onClick={() => setSvcFilter(f)}
-                  className={`rounded-full px-3.5 py-1.5 text-[12.5px] font-medium transition ${
-                    svcFilter === f
-                      ? "bg-[#181D27] text-white"
-                      : "border border-panda-line bg-panda-panel text-panda-ink2 hover:border-panda-blue"
-                  }`}
-                >
-                  {f}
-                </button>
-              ))}
+            <div className="relative max-w-full">
+              <div
+                className={
+                  isMob
+                    ? "no-scrollbar flex flex-nowrap gap-1.5 overflow-x-auto pr-12"
+                    : "flex flex-wrap gap-1.5"
+                }
+              >
+                {["All", "Detailing", "Interior", "Protection", "Specialty"].map((f) => (
+                  <button
+                    key={f}
+                    type="button"
+                    onClick={() => setSvcFilter(f)}
+                    className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[12.5px] font-medium transition ${
+                      svcFilter === f
+                        ? "bg-[#181D27] text-white"
+                        : "border border-panda-line bg-panda-panel text-panda-ink2 hover:border-panda-blue"
+                    }`}
+                  >
+                    {f}
+                  </button>
+                ))}
+              </div>
+              {isMob && (
+                <div className="mirage-fade-white pointer-events-none absolute inset-y-0 right-0 w-12" />
+              )}
             </div>
           </div>
 
