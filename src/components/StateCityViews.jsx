@@ -9,6 +9,7 @@ import {
   STATE_SERVICES,
 } from "@/content/pages.mjs";
 import CaliforniaReliefMap from "./CaliforniaReliefMap";
+import MirageChipRow from "./MirageChipRow";
 
 export function StateView({ device = "full" }) {
   const isMob = device === "mobile";
@@ -47,22 +48,19 @@ export function StateView({ device = "full" }) {
                 Mobile Car Detailing in California
               </h1>
 
-              {/* 3 California Badges: single-row sideways swipe + 6-stop Mirage Fade on Mobile! */}
+              {/* 3 California Badges: truly scrollable MirageChipRow on Mobile! */}
               {isMob ? (
-                <div className="relative mt-3">
-                  <div className="no-scrollbar flex flex-nowrap items-center gap-2 overflow-x-auto pr-14">
-                    <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-panda-blue100 bg-panda-blue50 px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-blueInk">
-                      <ShieldCheck className="h-3.5 w-3.5" /> 240 Certified Pros
-                    </span>
-                    <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-panda-amber50 px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-amberInk">
-                      <Star className="h-3 w-3 fill-current" /> 4.9 from 3,820 reviews
-                    </span>
-                    <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-panda-greenTint px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-green">
-                      <MapPin className="h-3.5 w-3.5" /> 31 California cities
-                    </span>
-                  </div>
-                  <div className="mirage-fade-white pointer-events-none absolute inset-y-0 right-0 w-14" />
-                </div>
+                <MirageChipRow bg="white" className="mt-3" trackClassName="gap-2">
+                  <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-panda-blue100 bg-panda-blue50 px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-blueInk">
+                    <ShieldCheck className="h-3.5 w-3.5" /> 240 Certified Pros
+                  </span>
+                  <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-panda-amber50 px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-amberInk">
+                    <Star className="h-3 w-3 fill-current" /> 4.9 from 3,820 reviews
+                  </span>
+                  <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-panda-greenTint px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-green">
+                    <MapPin className="h-3.5 w-3.5" /> 31 California cities
+                  </span>
+                </MirageChipRow>
               ) : (
                 <div className="mt-3 flex flex-wrap gap-2">
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-panda-blue100 bg-panda-blue50 px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-blueInk">
@@ -86,33 +84,52 @@ export function StateView({ device = "full" }) {
               </p>
               </div>
 
-              {/* Compact Price Estimator */}
+              {/* Compact Price Estimator (Single-line crisp header + scrollable MirageChipRow services on Mobile!) */}
               <div className="rounded-[14px] border border-panda-line bg-panda-panel p-4">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[10.5px] font-medium uppercase tracking-wider text-panda-blueInk">
-                    Price Estimator | {city.name}, CA
+                <div className="flex items-center justify-between gap-2">
+                  <span className="truncate font-mono text-[10px] font-medium uppercase tracking-wider text-panda-blueInk">
+                    Estimator | {city.name}
                   </span>
-                  <span className="font-mono text-[10px] text-panda-green">
-                    Next slot: {city.slot}
+                  <span className="shrink-0 whitespace-nowrap rounded-full bg-panda-greenTint px-2 py-0.5 font-mono text-[9.5px] font-medium uppercase text-panda-green">
+                    {city.slot}
                   </span>
                 </div>
 
-                <div className={`mt-2.5 grid gap-2 ${isMob ? "grid-cols-2" : "grid-cols-4"}`}>
-                  {STATE_SERVICES.map((s) => (
-                    <button
-                      key={s.id}
-                      type="button"
-                      onClick={() => setSvcId(s.id)}
-                      className={`whitespace-nowrap rounded-[9px] px-2.5 py-2 text-[12.5px] font-medium transition ${
-                        s.id === svcId
-                          ? "bg-[#181D27] text-white"
-                          : "border border-panda-line bg-white text-panda-ink2 hover:border-panda-blue"
-                      }`}
-                    >
-                      {s.label}
-                    </button>
-                  ))}
-                </div>
+                {isMob ? (
+                  <MirageChipRow bg="panel" className="mt-2.5" trackClassName="gap-2">
+                    {STATE_SERVICES.map((s) => (
+                      <button
+                        key={s.id}
+                        type="button"
+                        onClick={() => setSvcId(s.id)}
+                        className={`shrink-0 whitespace-nowrap rounded-[9px] px-3.5 py-2 text-[12.5px] font-medium transition ${
+                          s.id === svcId
+                            ? "bg-[#181D27] text-white"
+                            : "border border-panda-line bg-white text-panda-ink2 hover:border-panda-blue"
+                        }`}
+                      >
+                        {s.label}
+                      </button>
+                    ))}
+                  </MirageChipRow>
+                ) : (
+                  <div className="mt-2.5 grid grid-cols-4 gap-2">
+                    {STATE_SERVICES.map((s) => (
+                      <button
+                        key={s.id}
+                        type="button"
+                        onClick={() => setSvcId(s.id)}
+                        className={`whitespace-nowrap rounded-[9px] px-2.5 py-2 text-[12.5px] font-medium transition ${
+                          s.id === svcId
+                            ? "bg-[#181D27] text-white"
+                            : "border border-panda-line bg-white text-panda-ink2 hover:border-panda-blue"
+                        }`}
+                      >
+                        {s.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
 
                 <div className="mt-2 grid grid-cols-3 gap-1.5">
                   {["Sedan", "SUV", "Truck"].map((v) => (
@@ -292,20 +309,17 @@ export function CityView({ device = "full" }) {
             </h1>
 
             {isMob ? (
-              <div className="relative mt-3">
-                <div className="no-scrollbar flex flex-nowrap items-center gap-2 overflow-x-auto pr-14">
-                  <span className="shrink-0 whitespace-nowrap rounded-full bg-panda-blue px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-white">
-                    from ${dist.from}
-                  </span>
-                  <span className="shrink-0 whitespace-nowrap rounded-full border border-panda-line bg-panda-panel px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-ink">
-                    {dist.pros} Panda Hub Certified Pros
-                  </span>
-                  <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-panda-amber50 px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-amberInk">
-                    <Star className="h-3 w-3 fill-current" /> 4.9 from 1,240 reviews
-                  </span>
-                </div>
-                <div className="mirage-fade-white pointer-events-none absolute inset-y-0 right-0 w-14" />
-              </div>
+              <MirageChipRow bg="white" className="mt-3" trackClassName="gap-2">
+                <span className="shrink-0 whitespace-nowrap rounded-full bg-panda-blue px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-white">
+                  from ${dist.from}
+                </span>
+                <span className="shrink-0 whitespace-nowrap rounded-full border border-panda-line bg-panda-panel px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-ink">
+                  {dist.pros} Panda Hub Certified Pros
+                </span>
+                <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-panda-amber50 px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-amberInk">
+                  <Star className="h-3 w-3 fill-current" /> 4.9 from 1,240 reviews
+                </span>
+              </MirageChipRow>
             ) : (
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 <span className="rounded-full bg-panda-blue px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-white">
@@ -327,40 +341,54 @@ export function CityView({ device = "full" }) {
               first reply is {dist.reply}, and next available driveway slot opens {dist.slot}.
             </p>
 
-            {/* District Selector Chips (Single-row Mirage Fade on Mobile!) */}
+            {/* District Selector Chips (Truly scrollable MirageChipRow on Mobile!) */}
             <div className="mt-5">
               <div className="font-mono text-[10px] font-medium uppercase tracking-wider text-panda-muted">
                 Pick a Los Angeles district
               </div>
-              <div className="relative mt-2">
-                <div
-                  className={
-                    isMob
-                      ? "no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pr-14"
-                      : "flex flex-wrap gap-2"
-                  }
-                >
-                  {LA_DISTRICTS.map((d) => {
-                    const active = d.id === districtId;
-                    return (
-                      <button
-                        key={d.id}
-                        type="button"
-                        onClick={() => setDistrictId(d.id)}
-                        className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-[12.5px] font-medium transition ${
-                          active
-                            ? "border-panda-blue bg-[#181D27] text-white"
-                            : "border-panda-line bg-panda-panel text-panda-ink2 hover:border-panda-blue"
-                        }`}
-                      >
-                        <MapPin className="h-3.5 w-3.5" />
-                        {d.name} ({d.pros})
-                      </button>
-                    );
-                  })}
-                </div>
-                {isMob && (
-                  <div className="mirage-fade-white pointer-events-none absolute inset-y-0 right-0 w-14" />
+              <div className="mt-2">
+                {isMob ? (
+                  <MirageChipRow bg="white" trackClassName="gap-2">
+                    {LA_DISTRICTS.map((d) => {
+                      const active = d.id === districtId;
+                      return (
+                        <button
+                          key={d.id}
+                          type="button"
+                          onClick={() => setDistrictId(d.id)}
+                          className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-[12.5px] font-medium transition ${
+                            active
+                              ? "border-panda-blue bg-[#181D27] text-white"
+                              : "border-panda-line bg-panda-panel text-panda-ink2 hover:border-panda-blue"
+                          }`}
+                        >
+                          <MapPin className="h-3.5 w-3.5" />
+                          {d.name} ({d.pros})
+                        </button>
+                      );
+                    })}
+                  </MirageChipRow>
+                ) : (
+                  <div className="flex flex-wrap gap-2">
+                    {LA_DISTRICTS.map((d) => {
+                      const active = d.id === districtId;
+                      return (
+                        <button
+                          key={d.id}
+                          type="button"
+                          onClick={() => setDistrictId(d.id)}
+                          className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-[12.5px] font-medium transition ${
+                            active
+                              ? "border-panda-blue bg-[#181D27] text-white"
+                              : "border-panda-line bg-panda-panel text-panda-ink2 hover:border-panda-blue"
+                          }`}
+                        >
+                          <MapPin className="h-3.5 w-3.5" />
+                          {d.name} ({d.pros})
+                        </button>
+                      );
+                    })}
+                  </div>
                 )}
               </div>
             </div>

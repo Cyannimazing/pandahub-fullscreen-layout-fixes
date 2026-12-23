@@ -5,12 +5,13 @@ import { ArrowRight, Calendar, Check, CheckCircle2, Clock, Inbox, MessageSquare,
 import {
   ABOUT_DATA,
   BLOG_CLUSTERS,
-  BLOG_POST_TEMPLATES,
   BLOG_POSTS_GRID,
   BLOG_QUICK_ANSWERS,
   CONTACT_DATA,
 } from "@/content/pages.mjs";
 import ArrowSparkline from "./ArrowSparkline";
+import BlogPostInteractive from "./BlogPostInteractive";
+import MirageChipRow from "./MirageChipRow";
 
 function getPad(device) {
   if (device === "mobile") return "px-4";
@@ -184,251 +185,7 @@ export function BlogHubView({ device = "full" }) {
 }
 
 export function BlogPostView({ device = "full" }) {
-  const isMob = device === "mobile";
-  const isTab = device === "tablet";
-
-  const [tplId, setTplId] = useState("how-to");
-  const [matTab, setMatTab] = useState("cloth");
-  const [checked, setChecked] = useState({ 0: true, 1: true });
-
-  const tpl = BLOG_POST_TEMPLATES[tplId] || BLOG_POST_TEMPLATES["how-to"];
-  const steps = tpl.plans[matTab] || tpl.plans.cloth;
-  const doneCount = steps.filter((_, idx) => checked[`${tplId}-${matTab}-${idx}`] ?? (idx < 2 && tplId === "how-to" && matTab === "cloth")).length;
-
-  function toggleStep(idx) {
-    const key = `${tplId}-${matTab}-${idx}`;
-    const current = checked[key] ?? (idx < 2 && tplId === "how-to" && matTab === "cloth");
-    setChecked((prev) => ({ ...prev, [key]: !current }));
-  }
-
-  return (
-    <div className="bg-white py-8 lg:py-10">
-      <div className={`mx-auto max-w-[1280px] ${getPad(device)}`}>
-        {/* ATF Template Type Selector */}
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <span className="font-mono text-[10.5px] font-medium uppercase tracking-wider text-panda-muted">
-            Switch Blog Post Above-the-Fold Template
-          </span>
-          <div className="relative max-w-full">
-            <div
-              className={
-                isMob
-                  ? "no-scrollbar flex flex-nowrap gap-1.5 overflow-x-auto pr-12"
-                  : "flex flex-wrap gap-1.5"
-              }
-            >
-              {[
-                ["how-to", "How-To Guide"],
-                ["comparison", "Comparison: Ceramic vs Wax"],
-                ["cost", "Cost Guide"],
-              ].map(([id, label]) => (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => setTplId(id)}
-                  className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[12px] font-medium transition ${
-                    tplId === id
-                      ? "bg-[#181D27] text-white"
-                      : "border border-panda-line bg-panda-panel text-panda-ink2 hover:border-panda-blue"
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-            {isMob && (
-              <div className="mirage-fade-white pointer-events-none absolute inset-y-0 right-0 w-12" />
-            )}
-          </div>
-        </div>
-
-        {/* Centered 1280px Dark Editorial ATF Hero */}
-        <div className={`rounded-[22px] bg-[#181D27] text-white shadow-[0_14px_38px_rgba(17,19,23,0.18)] ${isMob ? "p-4" : "p-5 sm:p-8"}`}>
-          <div className={`grid gap-7 ${isMob || isTab ? "grid-cols-1" : "grid-cols-12 items-stretch"}`}>
-            {/* Left Editorial Summary */}
-            <div className={`flex flex-col justify-between gap-5 ${isMob || isTab ? "" : "col-span-7"}`}>
-              <div data-hero-copy>
-              <div
-                className={
-                  isMob
-                    ? "no-scrollbar flex flex-nowrap items-center gap-2 overflow-x-auto pr-8"
-                    : "flex flex-wrap items-center gap-2"
-                }
-              >
-                <span className="shrink-0 whitespace-nowrap rounded-full bg-panda-blue px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-white">
-                  {tpl.badge}
-                </span>
-                <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-white/15 bg-white/10 px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-panda-blue100">
-                  <ShieldCheck className="h-3.5 w-3.5" /> Fact-checked by Panda Hub Pro
-                </span>
-              </div>
-
-              <h1
-                className={`mt-3.5 font-normal tracking-[-0.02em] text-white ${
-                  isMob ? "text-[26px] leading-[1.18]" : "text-[40px] leading-[1.12]"
-                }`}
-              >
-                {tpl.title}
-              </h1>
-
-              <div className="mt-4 rounded-[14px] border border-white/10 bg-white/5 p-4">
-                <div className="font-mono text-[10px] font-medium uppercase tracking-wider text-panda-blue100">
-                  Short Answer
-                </div>
-                <p className="mt-1.5 text-justify text-[14px] leading-[1.64] text-white/90">
-                  {tpl.shortAnswer}
-                </p>
-              </div>
-              </div>
-
-              <div>
-              <div className="flex items-center gap-3">
-                <img
-                  src="/images/parham-portrait.jpg"
-                  alt="Panda Hub Certified Reviewer"
-                  className="h-10 w-10 rounded-full object-cover ring-2 ring-panda-blue/50"
-                />
-                <div>
-                  <div className="text-[13px] font-medium text-white">
-                    By Panda Hub Editorial | Reviewed by Marco R., Certified Pro
-                  </div>
-                  <div className="text-[11.5px] text-panda-blue100">7 min read | Updated Dec 2026</div>
-                </div>
-              </div>
-
-              <div
-                className={
-                  isMob
-                    ? "no-scrollbar mt-3.5 flex flex-nowrap items-center gap-1.5 overflow-x-auto pr-8"
-                    : "mt-3.5 flex flex-wrap items-center gap-1.5"
-                }
-              >
-                <span className="shrink-0 whitespace-nowrap font-mono text-[10px] font-medium uppercase tracking-wider text-panda-blue100">
-                  You need
-                </span>
-                {["Vacuum", "Upholstery cleaner", "Stiff brush", "Wet vac", "Microfiber towels"].map((tool) => (
-                  <span
-                    key={tool}
-                    className="shrink-0 whitespace-nowrap rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-[11.5px] text-white/90"
-                  >
-                    {tool}
-                  </span>
-                ))}
-              </div>
-
-              <div className={`mt-4 grid gap-2.5 ${isMob ? "grid-cols-2" : "grid-cols-4"}`}>
-                {tpl.specs.map((sp) => (
-                  <div
-                    key={sp.k}
-                    className="rounded-[12px] border border-white/10 bg-white/5 px-3 py-2.5"
-                  >
-                    <div className="font-mono text-[9.5px] uppercase tracking-wider text-panda-blue100">
-                      {sp.k}
-                    </div>
-                    <div className="mt-0.5 text-[13.5px] font-medium text-white">{sp.v}</div>
-                  </div>
-                ))}
-              </div>
-              </div>
-            </div>
-
-            {/* Right White Interactive Checklist Card */}
-            <div data-hero-card className={isMob || isTab ? "" : "col-span-5"}>
-              <div className="rounded-[18px] bg-white p-5 text-panda-ink shadow-md">
-                <div className="flex items-center justify-between gap-2">
-                  <div>
-                    <div className="font-mono text-[10px] font-medium uppercase tracking-wider text-panda-blueInk">
-                      Interactive Plan
-                    </div>
-                    <h2 className="text-[17px] font-medium text-panda-ink">
-                      {tplId === "how-to"
-                        ? "Your seat cleaning plan"
-                        : tplId === "comparison"
-                        ? "Decision checklist"
-                        : "Pricing estimator steps"}
-                    </h2>
-                  </div>
-                  <span className="rounded-full bg-panda-blue50 px-2.5 py-1 font-mono text-[11px] font-medium text-panda-blueInk">
-                    {doneCount}/{steps.length}
-                  </span>
-                </div>
-
-                <div className="mt-3 grid grid-cols-2 gap-1.5 rounded-[10px] bg-panda-panel p-1">
-                  {[
-                    ["cloth", tplId === "how-to" ? "Cloth seats" : "Quick decision"],
-                    ["leather", tplId === "how-to" ? "Leather seats" : "Pro breakdown"],
-                  ].map(([id, lbl]) => (
-                    <button
-                      key={id}
-                      type="button"
-                      onClick={() => setMatTab(id)}
-                      className={`rounded-[8px] py-1.5 text-[12.5px] font-medium transition ${
-                        matTab === id
-                          ? "bg-white text-panda-ink shadow-xs"
-                          : "text-panda-muted hover:text-panda-ink"
-                      }`}
-                    >
-                      {lbl}
-                    </button>
-                  ))}
-                </div>
-
-                <div className="mt-3 space-y-2">
-                  {steps.map((st, idx) => {
-                    const key = `${tplId}-${matTab}-${idx}`;
-                    const isDone = checked[key] ?? (idx < 2 && tplId === "how-to" && matTab === "cloth");
-                    return (
-                      <button
-                        key={st.title}
-                        type="button"
-                        onClick={() => toggleStep(idx)}
-                        className={`flex w-full items-start justify-between gap-3 rounded-[10px] border px-3 py-2.5 text-left transition ${
-                          isDone
-                            ? "border-panda-blue100 bg-panda-blue50/70"
-                            : "border-panda-line bg-panda-panel hover:border-panda-blue100"
-                        }`}
-                      >
-                        <div>
-                          <div className="text-[13px] font-medium text-panda-ink">
-                            {idx + 1}. {st.title}
-                          </div>
-                          <div className="mt-0.5 text-[11.5px] text-panda-muted">{st.desc}</div>
-                        </div>
-                        <span
-                          className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-[6px] border ${
-                            isDone
-                              ? "border-panda-blue bg-panda-blue text-white"
-                              : "border-panda-line2 bg-white"
-                          }`}
-                        >
-                          {isDone && <Check className="h-3.5 w-3.5" />}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <a
-                  href="https://www.pandahub.com/book"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-4 flex w-full items-center justify-between rounded-[12px] bg-[#181D27] px-4 py-3 text-white transition hover:bg-[#232A38]"
-                >
-                  <div>
-                    <div className="font-mono text-[9.5px] uppercase tracking-wider text-panda-blue100">
-                      Rather have a pro do it?
-                    </div>
-                    <div className="text-[13px] font-medium">Interior detail from $99 at your door</div>
-                  </div>
-                  <ArrowRight className="h-4 w-4 text-panda-blue" />
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+  return <BlogPostInteractive device={device} />;
 }
 
 export function AboutView({ device = "full" }) {
@@ -536,28 +293,41 @@ export function AboutView({ device = "full" }) {
               <span className="font-mono text-[10.5px] uppercase tracking-wider text-panda-blue100">
                 Inspect Live Metro Activity ({cityObj.city})
               </span>
-              <div
-                className={
-                  isMob
-                    ? "no-scrollbar flex flex-nowrap gap-1.5 overflow-x-auto pr-8"
-                    : "flex flex-wrap gap-1.5"
-                }
-              >
-                {ABOUT_DATA.cities.map((c) => (
-                  <button
-                    key={c.city}
-                    type="button"
-                    onClick={() => setSelectedCity(c.city)}
-                    className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-[11.5px] font-medium transition ${
-                      selectedCity === c.city
-                        ? "bg-white text-[#181D27]"
-                        : "border border-white/15 bg-white/5 text-white/80 hover:bg-white/10"
-                    }`}
-                  >
-                    {c.city}
-                  </button>
-                ))}
-              </div>
+              {isMob ? (
+                <MirageChipRow bg="dark" trackClassName="gap-1.5">
+                  {ABOUT_DATA.cities.map((c) => (
+                    <button
+                      key={c.city}
+                      type="button"
+                      onClick={() => setSelectedCity(c.city)}
+                      className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-[11.5px] font-medium transition ${
+                        selectedCity === c.city
+                          ? "bg-white text-[#181D27]"
+                          : "border border-white/15 bg-white/5 text-white/80 hover:bg-white/10"
+                      }`}
+                    >
+                      {c.city}
+                    </button>
+                  ))}
+                </MirageChipRow>
+              ) : (
+                <div className="flex flex-wrap gap-1.5">
+                  {ABOUT_DATA.cities.map((c) => (
+                    <button
+                      key={c.city}
+                      type="button"
+                      onClick={() => setSelectedCity(c.city)}
+                      className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-[11.5px] font-medium transition ${
+                        selectedCity === c.city
+                          ? "bg-white text-[#181D27]"
+                          : "border border-white/15 bg-white/5 text-white/80 hover:bg-white/10"
+                      }`}
+                    >
+                      {c.city}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
 
             <div className={`mt-4 grid gap-3 ${isMob ? "grid-cols-2" : "grid-cols-4"}`}>
@@ -637,15 +407,21 @@ export function ContactView({ device = "full" }) {
   return (
     <div className="bg-white py-8 lg:py-10">
       <div className={`mx-auto max-w-[1280px] ${getPad(device)}`}>
-        {/* FIXED TOP STATUS PILLS (Single-row Mirage Fade on Mobile!) */}
-        <div className="relative">
-          <div
-            className={
-              isMob
-                ? "no-scrollbar flex flex-nowrap items-center gap-2 overflow-x-auto pr-14"
-                : "flex flex-wrap items-center gap-2"
-            }
-          >
+        {/* FIXED TOP STATUS PILLS (Truly scrollable MirageChipRow on Mobile!) */}
+        {isMob ? (
+          <MirageChipRow bg="white" trackClassName="gap-2">
+            <span className="shrink-0 whitespace-nowrap rounded-full bg-panda-greenTint px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-green">
+              Replies in under 2 h
+            </span>
+            <span className="shrink-0 whitespace-nowrap rounded-full bg-panda-blue50 px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-blueInk">
+              78% solved on first reply
+            </span>
+            <span className="shrink-0 whitespace-nowrap rounded-full border border-panda-line bg-panda-panel px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-ink2">
+              Mon to Sat 08:00 - 20:00 | Real support team
+            </span>
+          </MirageChipRow>
+        ) : (
+          <div className="flex flex-wrap items-center gap-2">
             <span className="shrink-0 whitespace-nowrap rounded-full bg-panda-greenTint px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-green">
               Replies in under 2 h
             </span>
@@ -656,10 +432,7 @@ export function ContactView({ device = "full" }) {
               Mon to Sat 08:00 - 20:00 | Real support team
             </span>
           </div>
-          {isMob && (
-            <div className="mirage-fade-white pointer-events-none absolute inset-y-0 right-0 w-14" />
-          )}
-        </div>
+        )}
 
         <div className="mt-5">
           <h1
@@ -689,38 +462,54 @@ export function ContactView({ device = "full" }) {
                 </span>
               </div>
 
-              {/* Topic Selector Pills (Single-row Mirage Fade on Mobile!) */}
-              <div className="relative mt-3">
-                <div
-                  className={
-                    isMob
-                      ? "no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pr-14"
-                      : "flex flex-wrap gap-2"
-                  }
-                >
-                  {CONTACT_DATA.topics.map((t) => {
-                    const active = t.id === topicId;
-                    return (
-                      <button
-                        key={t.id}
-                        type="button"
-                        onClick={() => {
-                          setTopicId(t.id);
-                          setRouteResult("");
-                        }}
-                        className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[12.5px] font-medium transition ${
-                          active
-                            ? "bg-panda-blue text-white shadow-xs"
-                            : "border border-panda-line bg-white text-panda-ink2 hover:border-panda-blue"
-                        }`}
-                      >
-                        {t.label}
-                      </button>
-                    );
-                  })}
-                </div>
-                {isMob && (
-                  <div className="mirage-fade-panel pointer-events-none absolute inset-y-0 right-0 w-14" />
+              {/* Topic Selector Pills (Truly scrollable MirageChipRow on Mobile!) */}
+              <div className="mt-3">
+                {isMob ? (
+                  <MirageChipRow bg="panel" trackClassName="gap-2">
+                    {CONTACT_DATA.topics.map((t) => {
+                      const active = t.id === topicId;
+                      return (
+                        <button
+                          key={t.id}
+                          type="button"
+                          onClick={() => {
+                            setTopicId(t.id);
+                            setRouteResult("");
+                          }}
+                          className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[12.5px] font-medium transition ${
+                            active
+                              ? "bg-panda-blue text-white shadow-xs"
+                              : "border border-panda-line bg-white text-panda-ink2 hover:border-panda-blue"
+                          }`}
+                        >
+                          {t.label}
+                        </button>
+                      );
+                    })}
+                  </MirageChipRow>
+                ) : (
+                  <div className="flex flex-wrap gap-2">
+                    {CONTACT_DATA.topics.map((t) => {
+                      const active = t.id === topicId;
+                      return (
+                        <button
+                          key={t.id}
+                          type="button"
+                          onClick={() => {
+                            setTopicId(t.id);
+                            setRouteResult("");
+                          }}
+                          className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[12.5px] font-medium transition ${
+                            active
+                              ? "bg-panda-blue text-white shadow-xs"
+                              : "border border-panda-line bg-white text-panda-ink2 hover:border-panda-blue"
+                          }`}
+                        >
+                          {t.label}
+                        </button>
+                      );
+                    })}
+                  </div>
                 )}
               </div>
 

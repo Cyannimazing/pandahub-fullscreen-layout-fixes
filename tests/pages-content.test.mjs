@@ -4,6 +4,8 @@ import { site } from "../src/content/site.mjs";
 import {
   ABOUT_DATA,
   BLOG_CLUSTERS,
+  BLOG_POST_TEMPLATES,
+  BLOG_POST_TYPES,
   CALIFORNIA_CITIES,
   CONTACT_DATA,
   FULLSCREEN_FIX_AUDIT,
@@ -24,6 +26,13 @@ test("all 7 Koray page types and 4 centered viewport modes are defined", () => {
   }
 });
 
+test("all 7 interactive Blog Post ATF templates from Koray's Artifact are present", () => {
+  assert.equal(BLOG_POST_TYPES.length, 7);
+  for (const item of BLOG_POST_TYPES) {
+    assert.ok(BLOG_POST_TEMPLATES[item.id], `Missing template data for ${item.id}`);
+  }
+});
+
 test("footer preserves exact 25 official pandahub.com links and zero Cyril AI branding", () => {
   const totalLinks = site.footerColumns.reduce((sum, c) => sum + c.links.length, 0);
   assert.equal(totalLinks, 25);
@@ -39,6 +48,8 @@ test("zero em-dashes or en-dashes exist anywhere in UI copy or data", () => {
     HOME_DATA,
     CALIFORNIA_CITIES,
     BLOG_CLUSTERS,
+    BLOG_POST_TYPES,
+    BLOG_POST_TEMPLATES,
     ABOUT_DATA,
     CONTACT_DATA,
   });
