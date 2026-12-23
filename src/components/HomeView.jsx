@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
-import { ArrowRight, Check, ChevronDown, Info, MapPin, ShieldCheck, Sparkles, Star } from "lucide-react";
+import { ArrowRight, Check, CheckCircle2, ChevronDown, Clock, Info, MapPin, ShieldCheck, Sparkles, Star, Truck, Zap } from "lucide-react";
 import { HOME_DATA } from "@/content/pages.mjs";
 import ArrowSparkline from "./ArrowSparkline";
 
@@ -59,9 +59,10 @@ export default function HomeView({ device = "full" }) {
       {/* HERO ABOVE-THE-FOLD (Compact 1280px centered grid fitting cleanly in 900px height!) */}
       <section className={isMob ? "py-6" : "py-9 lg:py-11"}>
         <div className={`mx-auto max-w-[1280px] ${isMob ? "px-4" : "px-6 xl:px-0"}`}>
-          <div className={`grid gap-7 ${isMob || isTab ? "grid-cols-1" : "grid-cols-12 items-start"}`}>
+          <div className={`grid gap-7 ${isMob || isTab ? "grid-cols-1" : "grid-cols-12 items-stretch"}`}>
             {/* LEFT: Headline + Smart Booking Estimator */}
-            <div className={isMob || isTab ? "" : "col-span-7"}>
+            <div className={`flex flex-col justify-between gap-4 ${isMob || isTab ? "" : "col-span-7"}`}>
+              <div>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-panda-amber50 px-3 py-1 font-mono text-[10.5px] font-medium uppercase tracking-wider text-panda-amberInk">
                   <Star className="h-3 w-3 fill-current" /> 4.9 average from 12,400 verified jobs
@@ -92,10 +93,11 @@ export default function HomeView({ device = "full" }) {
 
               {/* Smart Booking Estimator Card */}
               <div className="mt-5 rounded-[18px] border border-panda-line bg-white p-4 sm:p-5 shadow-[0_10px_28px_rgba(17,19,23,0.06)]">
-                {/* 4 Category Tiles */}
+                {/* 4 Icon-Anchored Category Tiles */}
                 <div className={`grid gap-2.5 ${isMob ? "grid-cols-2" : "grid-cols-4"}`}>
-                  {HOME_DATA.categories.map((cat) => {
+                  {HOME_DATA.categories.map((cat, idx) => {
                     const active = cat.id === catId;
+                    const CatIcon = [Sparkles, ShieldCheck, Zap, Truck][idx % 4];
                     return (
                       <button
                         key={cat.id}
@@ -107,7 +109,10 @@ export default function HomeView({ device = "full" }) {
                             : "border-panda-line bg-panda-panel text-panda-ink hover:border-panda-blue100 hover:bg-panda-blue50"
                         }`}
                       >
-                        <div className="text-[13px] font-medium leading-tight">{cat.title}</div>
+                        <div className="flex items-center gap-1.5 text-[13px] font-medium leading-tight">
+                          <CatIcon className={`h-3.5 w-3.5 shrink-0 ${active ? "text-panda-blue" : "text-panda-blueInk"}`} />
+                          <span>{cat.title}</span>
+                        </div>
                         <div
                           className={`mt-0.5 text-[11px] leading-tight ${
                             active ? "text-panda-blue100" : "text-panda-muted"
@@ -257,8 +262,9 @@ export default function HomeView({ device = "full" }) {
                 )}
               </div>
 
+              </div>
               {/* Trust Strip */}
-              <div className="mt-3.5 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[12px] text-panda-ink2">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[12px] text-panda-ink2">
                 <span className="inline-flex items-center gap-1.5">
                   <Check className="h-3.5 w-3.5 text-panda-green" /> No deposit until a pro accepts
                 </span>
@@ -271,9 +277,9 @@ export default function HomeView({ device = "full" }) {
               </div>
             </div>
 
-            {/* RIGHT: Interactive Tabbed Editorial Visual Showcase */}
-            <div className={isMob || isTab ? "" : "col-span-5"}>
-              <div className="rounded-[18px] border border-panda-line bg-panda-panel p-4">
+            {/* RIGHT: Interactive Tabbed Editorial Visual Showcase (Flush equal height!) */}
+            <div className={`flex flex-col ${isMob || isTab ? "" : "col-span-5"}`}>
+              <div className="flex flex-1 flex-col justify-between rounded-[18px] border border-panda-line bg-panda-panel p-4">
                 <div className="flex flex-wrap items-center gap-1.5">
                   {[
                     ["before-after", "Before and after"],
@@ -363,10 +369,11 @@ export default function HomeView({ device = "full" }) {
             </div>
           </div>
 
-          {/* 4-CARD INTERACTIVE KPI BAR (Floating Cursor-Proximity Trend Popover!) */}
+          {/* 4-CARD ICON-ANCHORED INTERACTIVE KPI BAR (Floating Cursor-Proximity Trend Popover!) */}
           <div className={`mt-7 grid gap-3.5 ${isMob ? "grid-cols-1" : isTab ? "grid-cols-2" : "grid-cols-4"}`}>
-            {HOME_DATA.kpis.map((kpi) => {
+            {HOME_DATA.kpis.map((kpi, idx) => {
               const isOpen = activeKpi === kpi.id;
+              const KpiIcon = [CheckCircle2, ShieldCheck, MapPin, Clock][idx % 4];
               return (
                 <div key={kpi.id} className="relative">
                   <button
@@ -381,7 +388,8 @@ export default function HomeView({ device = "full" }) {
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-[10.5px] font-medium uppercase tracking-wider text-panda-blueInk">
+                      <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-medium uppercase tracking-wider text-panda-blueInk">
+                        <KpiIcon className="h-3.5 w-3.5 shrink-0" />
                         {kpi.label}
                       </span>
                       <span className="inline-flex items-center gap-1 font-mono text-[10px] text-panda-muted">

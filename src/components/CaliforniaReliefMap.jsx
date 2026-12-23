@@ -7,8 +7,8 @@ export default function CaliforniaReliefMap({ selectedId, onSelect, compact = fa
 
   return (
     <div
-      className={`relative overflow-hidden rounded-[16px] border border-panda-line bg-[#D4EBFE] ${
-        compact ? "h-[280px]" : "h-[380px] lg:h-[428px]"
+      className={`relative w-full overflow-hidden rounded-[16px] border border-panda-line bg-[#D4EBFE] ${
+        compact ? "h-[300px]" : "h-full min-h-[456px]"
       }`}
     >
       {/* Clean editorial vector topographic relief of California */}
@@ -58,17 +58,22 @@ export default function CaliforniaReliefMap({ selectedId, onSelect, compact = fa
         />
       </svg>
 
-      {/* Top-right floating live booking card */}
-      <div className="pointer-events-none absolute right-3 top-3 max-w-[235px] rounded-[12px] border border-panda-line bg-white/95 px-3 py-2 shadow-sm backdrop-blur">
+      {/* Top-right floating live booking card (Matches Figma cleanly, zero bottom pin overlap!) */}
+      <div className="pointer-events-none absolute right-3.5 top-3.5 max-w-[250px] rounded-[12px] border border-panda-line bg-white/95 px-3.5 py-2.5 shadow-sm backdrop-blur">
         <div className="flex items-center gap-1.5">
-          <span className="h-2 w-2 rounded-full bg-panda-green" />
-          <span className="text-[11.5px] font-medium text-panda-ink">
+          <span className="h-2 w-2 shrink-0 rounded-full bg-panda-green" />
+          <span className="text-[12px] font-medium text-panda-ink">
             {active.name}: {active.pros} Certified Pros
           </span>
         </div>
-        <p className="mt-0.5 text-[11px] leading-[1.35] text-panda-muted">
+        <p className="mt-0.5 text-[11px] leading-[1.4] text-panda-muted">
           {active.recent}
         </p>
+        <div className="mt-1.5 flex items-center gap-2 border-t border-panda-line pt-1.5 font-mono text-[10px] uppercase tracking-wider text-panda-blueInk">
+          <span>Median ${active.median}</span>
+          <span className="text-panda-line2">|</span>
+          <span className="text-panda-green">{active.slot}</span>
+        </div>
       </div>
 
       {/* Clickable California City Pins */}
@@ -103,19 +108,7 @@ export default function CaliforniaReliefMap({ selectedId, onSelect, compact = fa
         );
       })}
 
-      {/* Bottom-left selected city quick summary strip */}
-      <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 rounded-[12px] border border-panda-line bg-white/95 px-3.5 py-2 text-[12px] shadow-sm backdrop-blur">
-        <div className="flex items-center gap-2">
-          <span className="font-medium text-panda-ink">{active.name}, CA</span>
-          <span className="text-panda-line2">|</span>
-          <span className="text-panda-ink2">Median ${active.median}</span>
-          <span className="hidden text-panda-line2 sm:inline">|</span>
-          <span className="hidden text-panda-green sm:inline">Next slot {active.slot}</span>
-        </div>
-        <span className="font-mono text-[10.5px] uppercase tracking-wider text-panda-blueInk">
-          {active.rating} stars ({active.reviews})
-        </span>
-      </div>
+      {/* Clean bottom padding space — no overlapping bar covering San Diego pin! */}
     </div>
   );
 }

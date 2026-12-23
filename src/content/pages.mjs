@@ -224,14 +224,14 @@ export const HOME_DATA = {
 };
 
 export const CALIFORNIA_CITIES = [
-  { id: "sacramento", name: "Sacramento", pros: 22, median: 124, rating: "4.88", reviews: 412, slot: "Today 3 PM", rx: 45, ry: 24, recent: "Interior deep clean booked 14 min ago" },
-  { id: "san-francisco", name: "San Francisco", pros: 29, median: 139, rating: "4.92", reviews: 620, slot: "Today 2 PM", rx: 25, ry: 37, recent: "Full detail booked 6 min ago" },
-  { id: "san-jose", name: "San Jose", pros: 33, median: 135, rating: "4.91", reviews: 540, slot: "Today 1 PM", rx: 32, ry: 49, recent: "Ceramic sealant booked 11 min ago" },
-  { id: "fresno", name: "Fresno", pros: 11, median: 115, rating: "4.86", reviews: 188, slot: "Tomorrow 9 AM", rx: 49, ry: 52, recent: "Paint correction booked in Clovis" },
-  { id: "los-angeles", name: "Los Angeles", pros: 88, median: 129, rating: "4.94", reviews: 1240, slot: "Today 2 PM", rx: 51, ry: 72, recent: "Full detail booked 3 min ago in Santa Monica" },
-  { id: "long-beach", name: "Long Beach", pros: 17, median: 125, rating: "4.89", reviews: 264, slot: "Today 4 PM", rx: 47, ry: 82, recent: "Exterior wash booked 19 min ago" },
-  { id: "irvine", name: "Irvine", pros: 18, median: 132, rating: "4.93", reviews: 315, slot: "Today 3 PM", rx: 65, ry: 83, recent: "Leather conditioning booked 9 min ago" },
-  { id: "san-diego", name: "San Diego", pros: 41, median: 128, rating: "4.92", reviews: 780, slot: "Today 1 PM", rx: 62, ry: 91, recent: "Full detail booked 5 min ago in La Jolla" },
+  { id: "sacramento", name: "Sacramento", pros: 22, median: 124, rating: "4.88", reviews: 412, slot: "Today 3 PM", rx: 45, ry: 22, recent: "Interior deep clean booked 14 min ago" },
+  { id: "san-francisco", name: "San Francisco", pros: 29, median: 139, rating: "4.92", reviews: 620, slot: "Today 2 PM", rx: 25, ry: 34, recent: "Full detail booked 6 min ago" },
+  { id: "san-jose", name: "San Jose", pros: 33, median: 135, rating: "4.91", reviews: 540, slot: "Today 1 PM", rx: 32, ry: 46, recent: "Ceramic sealant booked 11 min ago" },
+  { id: "fresno", name: "Fresno", pros: 11, median: 115, rating: "4.86", reviews: 188, slot: "Tomorrow 9 AM", rx: 50, ry: 50, recent: "Paint correction booked in Clovis" },
+  { id: "los-angeles", name: "Los Angeles", pros: 88, median: 129, rating: "4.94", reviews: 1240, slot: "Today 2 PM", rx: 51, ry: 67, recent: "Full detail booked 3 min ago in Santa Monica" },
+  { id: "long-beach", name: "Long Beach", pros: 17, median: 125, rating: "4.89", reviews: 264, slot: "Today 4 PM", rx: 44, ry: 77, recent: "Exterior wash booked 19 min ago" },
+  { id: "irvine", name: "Irvine", pros: 18, median: 132, rating: "4.93", reviews: 315, slot: "Today 3 PM", rx: 68, ry: 77, recent: "Leather conditioning booked 9 min ago" },
+  { id: "san-diego", name: "San Diego", pros: 41, median: 128, rating: "4.92", reviews: 780, slot: "Today 1 PM", rx: 61, ry: 88, recent: "Full detail booked 5 min ago in La Jolla" },
 ];
 
 export const STATE_SERVICES = [

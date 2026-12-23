@@ -27,23 +27,15 @@ export function StateView({ device = "full" }) {
   return (
     <div className="bg-panda-panel py-7 lg:py-9">
       <div className={`mx-auto max-w-[1280px] ${isMob ? "px-4" : "px-6 xl:px-0"}`}>
-        {/* Flagship Fix: H1 + Estimator + California Map ALL visible together in 1 viewport! */}
+        {/* Flagship Fix: H1 + Estimator + California Map ALL visible together & flush equal height! */}
         <div className="rounded-[20px] border border-panda-line bg-white p-5 sm:p-7 shadow-[0_10px_28px_rgba(17,19,23,0.06)]">
-          <div className={`grid gap-6 ${isMob || isTab ? "grid-cols-1" : "grid-cols-12 items-start"}`}>
-            {/* Left Column: H1 + Badges + Compact Price Estimator */}
-            <div className={isMob || isTab ? "" : "col-span-6"}>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono text-[10.5px] font-medium uppercase tracking-wider text-panda-blueInk">
-                  Home / Locations / California
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setFallbackMode((p) => !p)}
-                  className="rounded-full border border-panda-line bg-panda-panel px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-panda-ink2 transition hover:border-panda-blue hover:text-panda-blueInk"
-                >
-                  {fallbackMode ? "Mode: Reviews Fallback" : "Mode: Certified Pros"}
-                </button>
-              </div>
+          <div className={`grid gap-6 ${isMob || isTab ? "grid-cols-1" : "grid-cols-12 items-stretch"}`}>
+            {/* Left Column: H1 + Icon Badges + Compact Price Estimator (Flush bottom alignment!) */}
+            <div className={`flex flex-col justify-between gap-4 ${isMob || isTab ? "" : "col-span-6"}`}>
+              <div>
+              <span className="font-mono text-[10.5px] font-medium uppercase tracking-wider text-panda-blueInk">
+                Home / Locations / California
+              </span>
 
               <h1
                 className={`mt-2.5 font-normal tracking-[-0.02em] text-panda-ink ${
@@ -54,27 +46,28 @@ export function StateView({ device = "full" }) {
               </h1>
 
               <div className="mt-3 flex flex-wrap gap-2">
-                <span className="rounded-full bg-panda-blue50 px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-blueInk">
-                  240 Certified Pros
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-panda-blue100 bg-panda-blue50 px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-blueInk">
+                  <ShieldCheck className="h-3.5 w-3.5" /> 240 Certified Pros
                 </span>
-                <span className="rounded-full bg-panda-amber50 px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-amberInk">
-                  4.9 from 3,820 reviews
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-panda-amber50 px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-amberInk">
+                  <Star className="h-3 w-3 fill-current" /> 4.9 from 3,820 reviews
                 </span>
-                <span className="rounded-full bg-panda-greenTint px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-green">
-                  31 California cities
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-panda-greenTint px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-green">
+                  <MapPin className="h-3.5 w-3.5" /> 31 California cities
                 </span>
               </div>
 
-              <p className="mt-3 text-justify text-[14px] leading-[1.62] text-panda-ink2">
+              <p className="mt-3.5 text-justify text-[14px] leading-[1.64] text-panda-ink2">
                 Mobile car wash and detailing in California is carried out at your address by 240
                 Panda Hub Certified pros across 31 cities, from interior shampoo in{" "}
                 <strong className="font-medium text-panda-ink">{city.name}</strong> ({city.pros}{" "}
                 pros, median ${city.median}) to ceramic protection in San Diego. First slots open
                 the same day.
               </p>
+              </div>
 
               {/* Compact Price Estimator */}
-              <div className="mt-4 rounded-[14px] border border-panda-line bg-panda-panel p-4">
+              <div className="rounded-[14px] border border-panda-line bg-panda-panel p-4">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[10.5px] font-medium uppercase tracking-wider text-panda-blueInk">
                     Price Estimator | {city.name}, CA
@@ -147,8 +140,8 @@ export function StateView({ device = "full" }) {
               </div>
             </div>
 
-            {/* Right Column: Interactive California Relief Map (Clicks sync directly with left card!) */}
-            <div className={isMob || isTab ? "" : "col-span-6"}>
+            {/* Right Column: Interactive California Relief Map (Flush equal height with Left Column!) */}
+            <div className={`flex flex-col ${isMob || isTab ? "" : "col-span-6"}`}>
               <CaliforniaReliefMap
                 selectedId={selectedCityId}
                 onSelect={setSelectedCityId}
@@ -173,6 +166,13 @@ export function StateView({ device = "full" }) {
                   : "Select Any California Metro to Compare Live Certified Pro Coverage"}
               </h2>
             </div>
+            <button
+              type="button"
+              onClick={() => setFallbackMode((p) => !p)}
+              className="rounded-full border border-panda-line bg-panda-panel px-3 py-1.5 font-mono text-[10.5px] font-medium uppercase tracking-wider text-panda-ink2 transition hover:border-panda-blue hover:text-panda-blueInk"
+            >
+              {fallbackMode ? "Switch to: Certified Pros" : "Preview: Low-Pro Reviews Fallback"}
+            </button>
           </div>
 
           {fallbackMode ? (
