@@ -172,39 +172,45 @@ export default function Header({ embedded = false, viewport = "full" }) {
         scrolled && !embedded ? "shadow-[0_6px_24px_rgba(17,19,23,0.06)]" : ""
       }`}
     >
-      {/* Top App Announcement Banner (exact live pandahub.com chrome) */}
+      {/* Top App Announcement Banner (Exact Figma Mobile clean light bar + white Get the app pill!) */}
       {showBanner && (
-        <div className="border-b border-panda-line bg-white">
+        <div className={`border-b border-panda-line ${isMob ? "bg-panda-panel" : "bg-white"}`}>
           <div className={`mx-auto flex max-w-[1280px] items-center justify-between py-2 ${padClass}`}>
-            <div className="flex flex-1 items-center justify-center gap-2.5 sm:gap-3">
-              <img
-                src="/assets/panda-app-icon.png"
-                alt="Panda Hub App"
-                className="h-6 w-6 rounded-md object-cover shadow-sm"
-              />
-              <span className="text-[12.5px] font-medium text-panda-ink">Panda Hub app</span>
-              {!isMob && (
-                <span className="hidden text-[12.5px] text-panda-muted sm:inline">
-                  The better way to book
-                </span>
-              )}
+            <div className={`flex flex-1 items-center gap-2.5 sm:gap-3 ${isMob ? "justify-between" : "justify-center"}`}>
+              <div className="flex items-center gap-2.5">
+                <img
+                  src="/assets/panda-app-icon.png"
+                  alt="Panda Hub App"
+                  className="h-6 w-6 rounded-md object-cover shadow-sm"
+                />
+                <span className="text-[12.5px] font-medium text-panda-ink">Panda Hub app</span>
+                {!isMob && (
+                  <span className="hidden text-[12.5px] text-panda-muted sm:inline">
+                    The better way to book
+                  </span>
+                )}
+              </div>
               <a
                 href="https://www.pandahub.com/app"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="whitespace-nowrap rounded-md bg-[#F2F5F9] px-3 py-1 text-[11.5px] font-medium text-panda-ink transition hover:bg-panda-blue50 hover:text-panda-blueInk"
+                className={`whitespace-nowrap rounded-lg px-3 py-1 text-[11.5px] font-medium text-panda-ink transition hover:bg-panda-blue50 hover:text-panda-blueInk ${
+                  isMob ? "border border-panda-line2 bg-white shadow-2xs" : "bg-[#F2F5F9]"
+                }`}
               >
                 Get the app
               </a>
             </div>
-            <button
-              type="button"
-              aria-label="Dismiss app banner"
-              onClick={() => setShowBanner(false)}
-              className="ml-2 inline-flex h-7 w-7 items-center justify-center rounded-md text-panda-muted transition hover:bg-panda-panel hover:text-panda-ink"
-            >
-              <X className="h-3.5 w-3.5" />
-            </button>
+            {!isMob && (
+              <button
+                type="button"
+                aria-label="Dismiss app banner"
+                onClick={() => setShowBanner(false)}
+                className="ml-2 inline-flex h-7 w-7 items-center justify-center rounded-md text-panda-muted transition hover:bg-panda-panel hover:text-panda-ink"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
           </div>
         </div>
       )}
@@ -465,13 +471,13 @@ export default function Header({ embedded = false, viewport = "full" }) {
           </div>
         </div>
 
-        {/* Mobile Hamburger (44px accessible target - works in Mobile preview mode too!) */}
+        {/* Mobile Hamburger (Clean borderless 3-line icon matching Figma Mobile!) */}
         <button
           type="button"
           aria-label="Open navigation"
           aria-expanded={mobileMenuOpen}
           onClick={() => setMobileMenuOpen(true)}
-          className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border border-panda-line text-panda-ink transition hover:bg-panda-panel ${
+          className={`inline-flex h-10 w-10 items-center justify-center rounded-lg text-panda-ink transition hover:bg-panda-panel ${
             isMob ? "flex" : "md:hidden"
           }`}
         >

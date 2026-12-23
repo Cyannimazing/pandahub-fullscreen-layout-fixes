@@ -27,11 +27,11 @@ export function StateView({ device = "full" }) {
   const price = Math.round(svc.base * mult);
 
   return (
-    <div className="bg-panda-panel py-7 lg:py-9">
+    <div className="bg-white py-9 lg:py-12">
       <div className={`mx-auto max-w-[1280px] ${padClass}`}>
-        {/* Flagship Fix: H1 + Estimator + California Map ALL visible together & flush equal height! */}
-        <div className="rounded-[20px] border border-panda-line bg-white p-5 sm:p-7 shadow-[0_10px_28px_rgba(17,19,23,0.06)]">
-          <div className={`grid gap-6 ${isMob || isTab ? "grid-cols-1" : "grid-cols-12 items-stretch"}`}>
+        {/* Flagship Fix: De-boxed open Panda Hub canvas (zero double-card nesting!) */}
+        <div>
+          <div className={`grid gap-8 ${isMob || isTab ? "grid-cols-1" : "grid-cols-12 items-stretch"}`}>
             {/* Left Column: H1 + Icon Badges + Compact Price Estimator (Flush bottom alignment!) */}
             <div className={`flex flex-col justify-between gap-4 ${isMob || isTab ? "" : "col-span-6"}`}>
               <div data-hero-copy>
@@ -407,7 +407,7 @@ export function CityView({ device = "full" }) {
 
           {/* Right: Live Coverage Dark Panel */}
           <div data-hero-card className={`flex flex-col ${isMob || isTab ? "" : "col-span-5"}`}>
-            <div className="flex flex-1 flex-col justify-between rounded-[20px] bg-[#181D27] p-5 sm:p-6 text-white shadow-[0_14px_36px_rgba(17,19,23,0.16)]">
+            <div className={`flex flex-1 flex-col justify-between rounded-[20px] bg-[#181D27] text-white shadow-[0_14px_36px_rgba(17,19,23,0.16)] ${isMob ? "p-4" : "p-5 sm:p-6"}`}>
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-[10.5px] font-medium uppercase tracking-wider text-panda-blue100">
                   Live Coverage in {dist.name}
@@ -439,9 +439,13 @@ export function CityView({ device = "full" }) {
               </div>
 
               {!reviewsOnly ? (
-                <div className="mt-4 flex items-center justify-between gap-3 rounded-[14px] border border-panda-blue/40 bg-white/10 p-3.5">
+                <div
+                  className={`mt-4 flex gap-3 rounded-[14px] border border-panda-blue/40 bg-white/10 p-3.5 ${
+                    isMob ? "flex-col items-start" : "items-center justify-between"
+                  }`}
+                >
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-panda-blue font-mono text-[12px] font-medium text-white">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-panda-blue font-mono text-[12px] font-medium text-white">
                       {dist.pro.slice(0, 2).toUpperCase()}
                     </div>
                     <div>
@@ -453,7 +457,7 @@ export function CityView({ device = "full" }) {
                       </div>
                     </div>
                   </div>
-                  <div className="text-right">
+                  <div className={isMob ? "flex items-center gap-2.5 pl-[52px]" : "text-right"}>
                     <div className="text-[14px] font-medium text-white">from ${dist.from}</div>
                     <div className="font-mono text-[10px] text-panda-greenTint">{dist.slot}</div>
                   </div>

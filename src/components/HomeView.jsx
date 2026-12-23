@@ -286,13 +286,13 @@ export default function HomeView({ device = "full" }) {
               </div>
 
               </div>
-              {/* Trust Strip (Exact Figma pills + Single-row Mirage Fade on Mobile!) */}
+              {/* Trust Strip (Clean borderless checkmarks on Desktop/Tablet; Mirage Fade pills on Mobile!) */}
               <div className="relative">
                 <div
                   className={
                     isMob
                       ? "no-scrollbar flex flex-nowrap items-center gap-2 overflow-x-auto pr-14 text-[12px] text-panda-ink2"
-                      : "flex flex-wrap items-center gap-2 text-[12px] text-panda-ink2"
+                      : "flex flex-wrap items-center gap-x-5 gap-y-2 text-[12.5px] text-panda-ink2"
                   }
                 >
                   {[
@@ -302,7 +302,11 @@ export default function HomeView({ device = "full" }) {
                   ].map((item) => (
                     <span
                       key={item}
-                      className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-panda-line bg-panda-panel px-3 py-1"
+                      className={
+                        isMob
+                          ? "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-panda-line bg-panda-panel px-3 py-1"
+                          : "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap"
+                      }
                     >
                       <Check className="h-3.5 w-3.5 text-panda-green" /> {item}
                     </span>
@@ -314,9 +318,9 @@ export default function HomeView({ device = "full" }) {
               </div>
             </div>
 
-            {/* RIGHT: Interactive Tabbed Editorial Visual Showcase (Flush equal height!) */}
+            {/* RIGHT: Interactive Tabbed Editorial Visual Showcase (De-boxed clean canvas matching Figma!) */}
             <div data-hero-card className={`flex flex-col ${isMob || isTab ? "" : "col-span-5"}`}>
-              <div className="flex flex-1 flex-col justify-between rounded-[18px] border border-panda-line bg-panda-panel p-4">
+              <div className="flex flex-1 flex-col justify-between gap-3.5">
                 <div className="relative">
                   <div
                     className={
@@ -511,21 +515,32 @@ export default function HomeView({ device = "full" }) {
                 How Panda Hub Vetted Pricing & Mobile Coverage Work
               </h2>
               {eeatExpanded && (
-                <div className="flex flex-wrap gap-1.5">
-                  {HOME_DATA.eeatChunks.map((ch) => (
-                    <button
-                      key={ch.id}
-                      type="button"
-                      onClick={() => setEeatTab(ch.id)}
-                      className={`rounded-full px-3 py-1 text-[12px] font-medium transition ${
-                        eeatTab === ch.id
-                          ? "bg-[#181D27] text-white"
-                          : "border border-panda-line bg-panda-panel text-panda-ink2 hover:border-panda-blue"
-                      }`}
-                    >
-                      {ch.label}
-                    </button>
-                  ))}
+                <div className="relative max-w-full">
+                  <div
+                    className={
+                      isMob
+                        ? "no-scrollbar flex flex-nowrap gap-1.5 overflow-x-auto pr-12"
+                        : "flex flex-wrap gap-1.5"
+                    }
+                  >
+                    {HOME_DATA.eeatChunks.map((ch) => (
+                      <button
+                        key={ch.id}
+                        type="button"
+                        onClick={() => setEeatTab(ch.id)}
+                        className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-[12px] font-medium transition ${
+                          eeatTab === ch.id
+                            ? "bg-[#181D27] text-white"
+                            : "border border-panda-line bg-panda-panel text-panda-ink2 hover:border-panda-blue"
+                        }`}
+                      >
+                        {ch.label}
+                      </button>
+                    ))}
+                  </div>
+                  {isMob && (
+                    <div className="mirage-fade-white pointer-events-none absolute inset-y-0 right-0 w-12" />
+                  )}
                 </div>
               )}
             </div>

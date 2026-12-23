@@ -37,9 +37,9 @@ export function BlogHubView({ device = "full" }) {
   return (
     <div className="bg-panda-panel py-8 lg:py-10">
       <div className={`mx-auto max-w-[1280px] ${getPad(device)}`}>
-        {/* FIXED FULL-WIDTH 1280PX TOPICAL MAP EXPLORER (Koray 32:02 bug resolved!) */}
-        <div className="rounded-[20px] border border-panda-line bg-white p-5 sm:p-7 shadow-[0_10px_28px_rgba(17,19,23,0.05)]">
-          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+        {/* FIXED FULL-WIDTH 1280PX TOPICAL MAP EXPLORER (De-boxed clean canvas matching Figma!) */}
+        <div>
+          <div className={`flex justify-between gap-4 ${isMob || isTab ? "flex-col items-stretch" : "flex-col lg:flex-row lg:items-end"}`}>
             <div>
               <span className="font-mono text-[10.5px] font-medium uppercase tracking-wider text-panda-blueInk">
                 Car Care & Detailing Topical Map (Full 1280px Scale)
@@ -54,7 +54,7 @@ export function BlogHubView({ device = "full" }) {
             </div>
 
             {/* Ask Pandahub Quick Filter */}
-            <div className="flex w-full items-center gap-2 rounded-[12px] border border-panda-line2 bg-panda-panel px-3.5 py-2.5 lg:w-[360px]">
+            <div className={`flex w-full items-center gap-2 rounded-[12px] border border-panda-line2 bg-panda-panel px-3.5 py-2.5 ${isMob || isTab ? "" : "lg:w-[360px]"}`}>
               <Search className="h-4 w-4 text-panda-muted" />
               <input
                 type="text"
@@ -209,39 +209,56 @@ export function BlogPostView({ device = "full" }) {
           <span className="font-mono text-[10.5px] font-medium uppercase tracking-wider text-panda-muted">
             Switch Blog Post Above-the-Fold Template
           </span>
-          <div className="flex flex-wrap gap-1.5">
-            {[
-              ["how-to", "How-To Guide"],
-              ["comparison", "Comparison: Ceramic vs Wax"],
-              ["cost", "Cost Guide"],
-            ].map(([id, label]) => (
-              <button
-                key={id}
-                type="button"
-                onClick={() => setTplId(id)}
-                className={`rounded-full px-3.5 py-1.5 text-[12px] font-medium transition ${
-                  tplId === id
-                    ? "bg-[#181D27] text-white"
-                    : "border border-panda-line bg-panda-panel text-panda-ink2 hover:border-panda-blue"
-                }`}
-              >
-                {label}
-              </button>
-            ))}
+          <div className="relative max-w-full">
+            <div
+              className={
+                isMob
+                  ? "no-scrollbar flex flex-nowrap gap-1.5 overflow-x-auto pr-12"
+                  : "flex flex-wrap gap-1.5"
+              }
+            >
+              {[
+                ["how-to", "How-To Guide"],
+                ["comparison", "Comparison: Ceramic vs Wax"],
+                ["cost", "Cost Guide"],
+              ].map(([id, label]) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setTplId(id)}
+                  className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[12px] font-medium transition ${
+                    tplId === id
+                      ? "bg-[#181D27] text-white"
+                      : "border border-panda-line bg-panda-panel text-panda-ink2 hover:border-panda-blue"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            {isMob && (
+              <div className="mirage-fade-white pointer-events-none absolute inset-y-0 right-0 w-12" />
+            )}
           </div>
         </div>
 
         {/* Centered 1280px Dark Editorial ATF Hero */}
-        <div className="rounded-[22px] bg-[#181D27] p-5 sm:p-8 text-white shadow-[0_14px_38px_rgba(17,19,23,0.18)]">
+        <div className={`rounded-[22px] bg-[#181D27] text-white shadow-[0_14px_38px_rgba(17,19,23,0.18)] ${isMob ? "p-4" : "p-5 sm:p-8"}`}>
           <div className={`grid gap-7 ${isMob || isTab ? "grid-cols-1" : "grid-cols-12 items-stretch"}`}>
             {/* Left Editorial Summary */}
             <div className={`flex flex-col justify-between gap-5 ${isMob || isTab ? "" : "col-span-7"}`}>
               <div data-hero-copy>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-panda-blue px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-white">
+              <div
+                className={
+                  isMob
+                    ? "no-scrollbar flex flex-nowrap items-center gap-2 overflow-x-auto pr-8"
+                    : "flex flex-wrap items-center gap-2"
+                }
+              >
+                <span className="shrink-0 whitespace-nowrap rounded-full bg-panda-blue px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-white">
                   {tpl.badge}
                 </span>
-                <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/10 px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-panda-blue100">
+                <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-white/15 bg-white/10 px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-panda-blue100">
                   <ShieldCheck className="h-3.5 w-3.5" /> Fact-checked by Panda Hub Pro
                 </span>
               </div>
@@ -279,14 +296,20 @@ export function BlogPostView({ device = "full" }) {
                 </div>
               </div>
 
-              <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
-                <span className="font-mono text-[10px] font-medium uppercase tracking-wider text-panda-blue100">
+              <div
+                className={
+                  isMob
+                    ? "no-scrollbar mt-3.5 flex flex-nowrap items-center gap-1.5 overflow-x-auto pr-8"
+                    : "mt-3.5 flex flex-wrap items-center gap-1.5"
+                }
+              >
+                <span className="shrink-0 whitespace-nowrap font-mono text-[10px] font-medium uppercase tracking-wider text-panda-blue100">
                   You need
                 </span>
                 {["Vacuum", "Upholstery cleaner", "Stiff brush", "Wet vac", "Microfiber towels"].map((tool) => (
                   <span
                     key={tool}
-                    className="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-[11.5px] text-white/90"
+                    className="shrink-0 whitespace-nowrap rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-[11.5px] text-white/90"
                   >
                     {tool}
                   </span>
@@ -419,11 +442,11 @@ export function AboutView({ device = "full" }) {
   return (
     <div className="bg-panda-panel py-8 lg:py-10">
       <div className={`mx-auto max-w-[1280px] ${getPad(device)}`}>
-        {/* FIXED FULL-SCREEN LIVE NETWORK PANEL (No browser shrinking needed!) */}
-        <div className="rounded-[22px] bg-[#181D27] p-5 sm:p-8 text-white shadow-[0_14px_38px_rgba(17,19,23,0.16)]">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        {/* FIXED FULL-SCREEN LIVE NETWORK PANEL (Zero sm:flex-row leak on Mobile 390px!) */}
+        <div className={`rounded-[22px] bg-[#181D27] text-white shadow-[0_14px_38px_rgba(17,19,23,0.16)] ${isMob ? "p-4" : "p-5 sm:p-8"}`}>
+          <div className={`flex justify-between gap-4 ${isMob || isTab ? "flex-col items-start" : "flex-col sm:flex-row sm:items-end"}`}>
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-panda-greenTint">
+              <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-white/15 bg-white/10 px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-panda-greenTint">
                 <span className="h-2 w-2 rounded-full bg-panda-green" /> Live | Updated just now
               </span>
               <h1
@@ -439,13 +462,13 @@ export function AboutView({ device = "full" }) {
               </p>
             </div>
 
-            <div className="flex gap-1.5">
+            <div className="flex shrink-0 gap-1.5">
               {["table", "list"].map((m) => (
                 <button
                   key={m}
                   type="button"
                   onClick={() => setViewMode(m)}
-                  className={`rounded-full px-3.5 py-1.5 text-[12px] font-medium capitalize transition ${
+                  className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-[12px] font-medium capitalize transition ${
                     viewMode === m
                       ? "bg-panda-blue text-white"
                       : "border border-white/15 bg-white/5 text-panda-blue100 hover:bg-white/10"
@@ -513,13 +536,19 @@ export function AboutView({ device = "full" }) {
               <span className="font-mono text-[10.5px] uppercase tracking-wider text-panda-blue100">
                 Inspect Live Metro Activity ({cityObj.city})
               </span>
-              <div className="flex flex-wrap gap-1.5">
+              <div
+                className={
+                  isMob
+                    ? "no-scrollbar flex flex-nowrap gap-1.5 overflow-x-auto pr-8"
+                    : "flex flex-wrap gap-1.5"
+                }
+              >
                 {ABOUT_DATA.cities.map((c) => (
                   <button
                     key={c.city}
                     type="button"
                     onClick={() => setSelectedCity(c.city)}
-                    className={`rounded-full px-3 py-1 text-[11.5px] font-medium transition ${
+                    className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-[11.5px] font-medium transition ${
                       selectedCity === c.city
                         ? "bg-white text-[#181D27]"
                         : "border border-white/15 bg-white/5 text-white/80 hover:bg-white/10"
@@ -572,7 +601,7 @@ export function AboutView({ device = "full" }) {
             {ABOUT_DATA.companyProfile.map((row) => (
               <div
                 key={row.k}
-                className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between"
+                className={`flex gap-1 py-3 ${isMob ? "flex-col items-start" : "flex-col sm:flex-row sm:items-center sm:justify-between"}`}
               >
                 <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-panda-muted">
                   {row.k}
@@ -726,7 +755,7 @@ export function ContactView({ device = "full" }) {
               </div>
 
               {/* Booking Reference Fast-Route Form */}
-              <form onSubmit={handleLookup} className="mt-4 flex flex-col gap-2 sm:flex-row">
+              <form onSubmit={handleLookup} className={`mt-4 flex gap-2 ${isMob ? "flex-col" : "flex-col sm:flex-row"}`}>
                 <input
                   type="text"
                   value={bookingRef}
