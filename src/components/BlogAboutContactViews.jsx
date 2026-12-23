@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Check, Clock, MessageSquare, Search, ShieldCheck } from "lucide-react";
+import { ArrowRight, Calendar, Check, CheckCircle2, Clock, Inbox, MessageSquare, PlusCircle, Search, ShieldCheck, Truck, XCircle, Zap } from "lucide-react";
 import {
   ABOUT_DATA,
   BLOG_CLUSTERS,
@@ -223,9 +223,10 @@ export function BlogPostView({ device = "full" }) {
 
         {/* Centered 1280px Dark Editorial ATF Hero */}
         <div className="rounded-[22px] bg-[#181D27] p-5 sm:p-8 text-white shadow-[0_14px_38px_rgba(17,19,23,0.18)]">
-          <div className={`grid gap-7 ${isMob || isTab ? "grid-cols-1" : "grid-cols-12 items-start"}`}>
+          <div className={`grid gap-7 ${isMob || isTab ? "grid-cols-1" : "grid-cols-12 items-stretch"}`}>
             {/* Left Editorial Summary */}
-            <div className={isMob || isTab ? "" : "col-span-7"}>
+            <div className={`flex flex-col justify-between gap-5 ${isMob || isTab ? "" : "col-span-7"}`}>
+              <div>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="rounded-full bg-panda-blue px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-white">
                   {tpl.badge}
@@ -251,8 +252,10 @@ export function BlogPostView({ device = "full" }) {
                   {tpl.shortAnswer}
                 </p>
               </div>
+              </div>
 
-              <div className="mt-4 flex items-center gap-3">
+              <div>
+              <div className="flex items-center gap-3">
                 <img
                   src="/images/parham-portrait.jpg"
                   alt="Panda Hub Certified Reviewer"
@@ -266,7 +269,21 @@ export function BlogPostView({ device = "full" }) {
                 </div>
               </div>
 
-              <div className={`mt-5 grid gap-2.5 ${isMob ? "grid-cols-2" : "grid-cols-4"}`}>
+              <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
+                <span className="font-mono text-[10px] font-medium uppercase tracking-wider text-panda-blue100">
+                  You need
+                </span>
+                {["Vacuum", "Upholstery cleaner", "Stiff brush", "Wet vac", "Microfiber towels"].map((tool) => (
+                  <span
+                    key={tool}
+                    className="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-[11.5px] text-white/90"
+                  >
+                    {tool}
+                  </span>
+                ))}
+              </div>
+
+              <div className={`mt-4 grid gap-2.5 ${isMob ? "grid-cols-2" : "grid-cols-4"}`}>
                 {tpl.specs.map((sp) => (
                   <div
                     key={sp.k}
@@ -278,6 +295,7 @@ export function BlogPostView({ device = "full" }) {
                     <div className="mt-0.5 text-[13.5px] font-medium text-white">{sp.v}</div>
                   </div>
                 ))}
+              </div>
               </div>
             </div>
 
@@ -429,23 +447,51 @@ export function AboutView({ device = "full" }) {
             </div>
           </div>
 
-          {/* 4 Live KPI Cards with Arrowhead Sparklines */}
+          {/* 4 Live KPI Cards with distinct authentic micro-visuals matching Figma */}
           <div className={`mt-6 grid gap-3.5 ${isMob ? "grid-cols-1" : isTab ? "grid-cols-2" : "grid-cols-4"}`}>
-            {ABOUT_DATA.liveStats.map((st) => (
+            {ABOUT_DATA.liveStats.map((st, idx) => (
               <div
                 key={st.label}
-                className="rounded-[14px] border border-white/10 bg-white/5 p-4"
+                className="flex flex-col justify-between rounded-[14px] border border-white/10 bg-white/5 p-4"
               >
-                <div className="font-mono text-[10px] font-medium uppercase tracking-wider text-panda-blue100">
-                  {st.label}
+                <div>
+                  <div className="font-mono text-[10px] font-medium uppercase tracking-wider text-panda-blue100">
+                    {st.label}
+                  </div>
+                  <div className="mt-1.5 text-[28px] font-light text-white">{st.value}</div>
+                  <div className="mt-0.5 text-[12px] text-white/70">{st.sub}</div>
                 </div>
-                <div className="mt-1.5 text-[28px] font-light text-white">{st.value}</div>
-                <div className="mt-0.5 text-[12px] text-white/70">{st.sub}</div>
-                <ArrowSparkline
-                  className="mt-2 h-8 w-full"
-                  stroke="#48A3FE"
-                  fill="#1667C2"
-                />
+                {idx === 0 && (
+                  <ArrowSparkline className="mt-3 h-8 w-full" stroke="#48A3FE" fill="#1667C2" />
+                )}
+                {idx === 1 && (
+                  <div className="mt-3 flex h-8 items-end gap-1.5">
+                    {[38, 52, 46, 68, 60, 82, 74, 100].map((h, i) => (
+                      <span
+                        key={i}
+                        style={{ height: `${h}%` }}
+                        className="flex-1 rounded-[3px] bg-panda-blue/80"
+                      />
+                    ))}
+                  </div>
+                )}
+                {idx === 2 && (
+                  <div className="mt-3 pt-2">
+                    <div className="relative h-2 w-full rounded-full bg-white/15">
+                      <div className="h-2 w-[60%] rounded-full bg-panda-green" />
+                      <span className="absolute left-[60%] top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-panda-blue bg-white" />
+                    </div>
+                  </div>
+                )}
+                {idx === 3 && (
+                  <div className="mt-3 flex items-center gap-1 text-panda-amber">
+                    {[1, 2, 3, 4, 5].map((n) => (
+                      <svg key={n} className={`h-4 w-4 ${n === 5 ? "opacity-80" : ""}`} viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1L12 2z" />
+                      </svg>
+                    ))}
+                  </div>
+                )}
               </div>
             ))}
           </div>
@@ -564,23 +610,25 @@ export function ContactView({ device = "full" }) {
           </span>
         </div>
 
-        <div className={`mt-5 grid gap-7 ${isMob || isTab ? "grid-cols-1" : "grid-cols-12 items-start"}`}>
-          {/* Left: Contact H1 + Fastest Route Interactive Selector */}
-          <div className={isMob || isTab ? "" : "col-span-7"}>
-            <h1
-              className={`font-normal tracking-[-0.02em] text-panda-ink ${
-                isMob ? "text-[28px] leading-[1.16]" : "text-[42px] leading-[1.12]"
-              }`}
-            >
-              Contact Panda Hub
-            </h1>
-            <p className="mt-2 flex items-center gap-2 text-[14px] text-panda-ink2">
-              <span className="h-2 w-2 rounded-full bg-panda-green" />
-              12 agents online across booking, billing, and quality support. Last reply sent 40
-              seconds ago.
-            </p>
+        <div className="mt-5">
+          <h1
+            className={`font-normal tracking-[-0.02em] text-panda-ink ${
+              isMob ? "text-[28px] leading-[1.16]" : "text-[42px] leading-[1.12]"
+            }`}
+          >
+            Contact Panda Hub
+          </h1>
+          <p className="mt-2 flex items-center gap-2 text-[14px] text-panda-ink2">
+            <span className="h-2 w-2 rounded-full bg-panda-green" />
+            12 agents online across booking, billing, and quality support. Last reply sent 40
+            seconds ago.
+          </p>
+        </div>
 
-            <div className="mt-5 rounded-[18px] border border-panda-line bg-panda-panel p-5">
+        <div className={`mt-5 grid gap-7 ${isMob || isTab ? "grid-cols-1" : "grid-cols-12 items-stretch"}`}>
+          {/* Left: Fastest Route Interactive Selector (Flush equal height with Right card!) */}
+          <div className={`flex flex-col ${isMob || isTab ? "" : "col-span-7"}`}>
+            <div className="flex flex-1 flex-col justify-between rounded-[18px] border border-panda-line bg-panda-panel p-5 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-mono text-[10.5px] font-medium uppercase tracking-wider text-panda-blueInk">
                   Fastest Route | What is your question about?
@@ -614,22 +662,28 @@ export function ContactView({ device = "full" }) {
                 })}
               </div>
 
-              {/* 2x2 Quick Action Cards */}
+              {/* 2x2 Icon-Anchored Quick Action Cards */}
               <div className={`mt-4 grid gap-2.5 ${isMob ? "grid-cols-1" : "grid-cols-2"}`}>
-                {topic.actions.map((act) => (
-                  <div
-                    key={act.title}
-                    className="flex flex-col justify-between rounded-[12px] border border-panda-line bg-white p-3.5"
-                  >
-                    <div className="text-[13.5px] font-medium text-panda-ink">{act.title}</div>
-                    <div className="mt-1.5 flex items-center justify-between gap-2">
-                      <span className="text-[12px] text-panda-muted">{act.note}</span>
-                      <span className="rounded-full bg-panda-greenTint px-2 py-0.5 font-mono text-[9.5px] font-medium uppercase text-panda-green">
-                        {act.badge}
-                      </span>
+                {topic.actions.map((act, idx) => {
+                  const ActIcon = [Calendar, XCircle, Truck, PlusCircle][idx % 4];
+                  return (
+                    <div
+                      key={act.title}
+                      className="flex flex-col justify-between rounded-[12px] border border-panda-line bg-white p-3.5"
+                    >
+                      <div className="flex items-center gap-2 text-[13.5px] font-medium text-panda-ink">
+                        <ActIcon className="h-4 w-4 shrink-0 text-panda-blueInk" />
+                        <span>{act.title}</span>
+                      </div>
+                      <div className="mt-1.5 flex items-center justify-between gap-2">
+                        <span className="text-[12px] text-panda-muted">{act.note}</span>
+                        <span className="rounded-full bg-panda-greenTint px-2 py-0.5 font-mono text-[9.5px] font-medium uppercase text-panda-green">
+                          {act.badge}
+                        </span>
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
 
               {/* Booking Reference Fast-Route Form */}
@@ -658,9 +712,9 @@ export function ContactView({ device = "full" }) {
             </div>
           </div>
 
-          {/* Right: When to Write for Fastest Reply Interactive Bar Chart */}
-          <div className={isMob || isTab ? "" : "col-span-5"}>
-            <div className="rounded-[18px] border border-panda-line bg-panda-panel p-5 sm:p-6">
+          {/* Right: When to Write for Fastest Reply Interactive Bar Chart (Flush equal height!) */}
+          <div className={`flex flex-col ${isMob || isTab ? "" : "col-span-5"}`}>
+            <div className="flex flex-1 flex-col justify-between rounded-[18px] border border-panda-line bg-panda-panel p-5 sm:p-6">
               <div className="flex items-center justify-between">
                 <span className="font-mono text-[10.5px] font-medium uppercase tracking-wider text-panda-blueInk">
                   When to write for the fastest reply
@@ -731,18 +785,21 @@ export function ContactView({ device = "full" }) {
                 </div>
               </div>
 
-              {/* 3 Summary Stats */}
+              {/* 3 Icon-Anchored Summary Stats */}
               <div className="mt-4 grid grid-cols-3 gap-2.5">
                 {[
-                  ["10:00", "Fastest hour (41m)"],
-                  ["78%", "Solved first reply"],
-                  ["4,180", "Answered this mo."],
-                ].map(([v, l]) => (
+                  [Zap, "10:00", "Fastest hour (41m)"],
+                  [CheckCircle2, "78%", "Solved first reply"],
+                  [Inbox, "4,180", "Answered this mo."],
+                ].map(([Icon, v, l]) => (
                   <div
                     key={v}
                     className="rounded-[12px] border border-panda-line bg-white px-3 py-2.5"
                   >
-                    <div className="text-[16px] font-medium text-panda-ink">{v}</div>
+                    <div className="flex items-center gap-1.5 text-[16px] font-medium text-panda-ink">
+                      <Icon className="h-3.5 w-3.5 text-panda-blueInk" />
+                      <span>{v}</span>
+                    </div>
                     <div className="mt-0.5 text-[11px] leading-snug text-panda-muted">{l}</div>
                   </div>
                 ))}

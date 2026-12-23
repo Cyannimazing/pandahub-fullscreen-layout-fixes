@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { MapPin, ShieldCheck, Star } from "lucide-react";
+import { MapPin, ShieldCheck, Star, Truck } from "lucide-react";
 import {
   CALIFORNIA_CITIES,
   CUSTOMER_REVIEWS,
@@ -244,9 +244,10 @@ export function CityView({ device = "full" }) {
   return (
     <div className="bg-white py-8 lg:py-10">
       <div className={`mx-auto max-w-[1280px] ${isMob ? "px-4" : "px-6 xl:px-0"}`}>
-        <div className={`grid gap-7 ${isMob || isTab ? "grid-cols-1" : "grid-cols-12 items-start"}`}>
+        <div className={`grid gap-7 ${isMob || isTab ? "grid-cols-1" : "grid-cols-12 items-stretch"}`}>
           {/* Left: City Headline + Copy + Reviews */}
-          <div className={isMob || isTab ? "" : "col-span-7"}>
+          <div className={`flex flex-col justify-between gap-5 ${isMob || isTab ? "" : "col-span-7"}`}>
+            <div>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-mono text-[10.5px] font-medium uppercase tracking-wider text-panda-blueInk">
                 Home / Locations / California / Los Angeles
@@ -313,31 +314,50 @@ export function CityView({ device = "full" }) {
                 })}
               </div>
             </div>
+            </div>
 
-            {/* Verified Customer Reviews Grid */}
-            <div className={`mt-6 grid gap-3.5 ${isMob ? "grid-cols-1" : "grid-cols-2"}`}>
-              {CUSTOMER_REVIEWS.slice(0, 2).map((rev) => (
-                <div
-                  key={rev.name}
-                  className="rounded-[14px] border border-panda-line bg-panda-panel p-4"
-                >
-                  <div className="font-mono text-[10px] font-medium uppercase tracking-wider text-panda-green">
-                    {rev.rating} stars | {rev.city}
+            {/* Verified Customer Reviews Grid + 2-Col Guarantees */}
+            <div className="space-y-3.5">
+              <div className={`grid gap-3.5 ${isMob ? "grid-cols-1" : "grid-cols-2"}`}>
+                {CUSTOMER_REVIEWS.slice(0, 2).map((rev) => (
+                  <div
+                    key={rev.name}
+                    className="rounded-[14px] border border-panda-line bg-panda-panel p-4"
+                  >
+                    <div className="font-mono text-[10px] font-medium uppercase tracking-wider text-panda-green">
+                      {rev.rating} stars | {rev.city}
+                    </div>
+                    <p className="mt-2 text-justify text-[13px] leading-[1.58] text-panda-ink2">
+                      &ldquo;{rev.quote}&rdquo;
+                    </p>
+                    <div className="mt-2.5 text-[12px] font-medium text-panda-ink">
+                      {rev.name} <span className="font-normal text-panda-muted">| {rev.car}</span>
+                    </div>
                   </div>
-                  <p className="mt-2 text-justify text-[13px] leading-[1.58] text-panda-ink2">
-                    &ldquo;{rev.quote}&rdquo;
-                  </p>
-                  <div className="mt-2.5 text-[12px] font-medium text-panda-ink">
-                    {rev.name} <span className="font-normal text-panda-muted">| {rev.car}</span>
+                ))}
+              </div>
+              <div className={`grid gap-3 ${isMob ? "grid-cols-1" : "grid-cols-2"}`}>
+                <div className="flex items-center gap-3 rounded-[12px] border border-panda-line bg-white px-3.5 py-2.5">
+                  <Truck className="h-4 w-4 shrink-0 text-panda-blueInk" />
+                  <div>
+                    <div className="text-[12.5px] font-medium text-panda-ink">Onboard water & power</div>
+                    <div className="text-[11px] text-panda-muted">No driveway hookups required</div>
                   </div>
                 </div>
-              ))}
+                <div className="flex items-center gap-3 rounded-[12px] border border-panda-line bg-white px-3.5 py-2.5">
+                  <ShieldCheck className="h-4 w-4 shrink-0 text-panda-blueInk" />
+                  <div>
+                    <div className="text-[12.5px] font-medium text-panda-ink">48-hour Panda Hub Guarantee</div>
+                    <div className="text-[11px] text-panda-muted">Vetted & insured local partners</div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
           {/* Right: Live Coverage Dark Panel */}
-          <div className={isMob || isTab ? "" : "col-span-5"}>
-            <div className="rounded-[20px] bg-[#181D27] p-5 sm:p-6 text-white shadow-[0_14px_36px_rgba(17,19,23,0.16)]">
+          <div className={`flex flex-col ${isMob || isTab ? "" : "col-span-5"}`}>
+            <div className="flex flex-1 flex-col justify-between rounded-[20px] bg-[#181D27] p-5 sm:p-6 text-white shadow-[0_14px_36px_rgba(17,19,23,0.16)]">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-[10.5px] font-medium uppercase tracking-wider text-panda-blue100">
                   Live Coverage in {dist.name}
