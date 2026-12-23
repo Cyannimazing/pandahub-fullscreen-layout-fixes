@@ -1,12 +1,28 @@
 import { site } from "@/content/site.mjs";
 
-export default function Footer() {
+export default function Footer({ viewport = "full" }) {
+  const isMob = viewport === "mobile";
+  const isTab = viewport === "tablet";
+  const isDesk = viewport === "desktop";
+  const padClass = isMob
+    ? "px-4"
+    : isTab
+    ? "px-6"
+    : isDesk
+    ? "px-10"
+    : "px-5 sm:px-8 xl:px-0";
+  const colsClass = isMob
+    ? "grid-cols-2"
+    : isTab
+    ? "grid-cols-3"
+    : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5";
+
   return (
     <>
-      <footer className="border-t border-panda-line bg-[#F8F9FB] pb-24 pt-14 md:pb-12">
-        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 xl:px-0">
-          {/* Top Brand & Official Trust Badges Row (100% matched to live pandahub.com!) */}
-          <div className="flex flex-col justify-between gap-6 border-b border-[#E5E8EE] pb-8 md:flex-row md:items-end">
+      <footer className={`border-t border-panda-line bg-[#F8F9FB] pt-14 ${isMob ? "pb-10" : "pb-24 md:pb-12"}`}>
+        <div className={`mx-auto max-w-[1280px] ${padClass}`}>
+          {/* Top Brand & Official Trust Badges Row */}
+          <div className={`flex justify-between gap-6 border-b border-[#E5E8EE] pb-8 ${isMob ? "flex-col items-start" : "flex-col md:flex-row md:items-end"}`}>
             <div className="max-w-md">
               <a
                 href="https://www.pandahub.com/"
@@ -57,8 +73,8 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* 5 Exact Live pandahub.com Link Columns (exact Regular headings & crisp 8px link stack!) */}
-          <div className="grid grid-cols-2 gap-8 pb-14 pt-10 sm:grid-cols-3 lg:grid-cols-5">
+          {/* 5 Exact Live pandahub.com Link Columns */}
+          <div className={`grid gap-8 pb-14 pt-10 ${colsClass}`}>
             {site.footerColumns.map((col) => (
               <div key={col.title}>
                 <h3 className="text-[15.5px] font-normal leading-[1.4] text-[#111317]">
@@ -86,7 +102,7 @@ export default function Footer() {
           </div>
 
           {/* Bottom Copyright & Official 6 Social Buttons */}
-          <div className="flex flex-col items-start justify-between gap-4 border-t border-[#E5E8EE] pt-7 sm:flex-row sm:items-center">
+          <div className={`flex items-start justify-between gap-4 border-t border-[#E5E8EE] pt-7 ${isMob ? "flex-col" : "flex-col sm:flex-row sm:items-center"}`}>
             <div className="flex flex-wrap items-center gap-3 text-[13px] font-normal text-[#3B404A]">
               <span>© 2026 Panda Hub. All rights reserved.</span>
               <span className="text-[#8A919E]">•</span>
@@ -128,7 +144,7 @@ export default function Footer() {
       </footer>
 
       {/* Mobile Sticky Bottom CTA Bar */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-panda-line bg-white/95 px-4 py-3 shadow-[0_-8px_24px_rgba(17,19,23,0.08)] backdrop-blur md:hidden">
+      <div className={`${isMob ? "sticky" : "fixed md:hidden"} inset-x-0 bottom-0 z-30 border-t border-panda-line bg-white/95 px-4 py-3 shadow-[0_-8px_24px_rgba(17,19,23,0.08)] backdrop-blur`}>
         <div className="flex items-center justify-between gap-3">
           <div>
             <p className="text-[13px] font-medium text-panda-ink">Mobile Driveway Detailing</p>

@@ -55,7 +55,17 @@ const ABOUT_ITEMS = [
   { label: "FAQs", href: "https://www.pandahub.com/faq", icon: HelpCircle },
 ];
 
-export default function Header({ embedded = false, forceMobile = false }) {
+export default function Header({ embedded = false, viewport = "full" }) {
+  const isMob = viewport === "mobile";
+  const isTab = viewport === "tablet";
+  const isDesk = viewport === "desktop";
+  const padClass = isMob
+    ? "px-4"
+    : isTab
+    ? "px-6"
+    : isDesk
+    ? "px-10"
+    : "px-5 sm:px-8 xl:px-0";
   const [showBanner, setShowBanner] = useState(true);
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -165,7 +175,7 @@ export default function Header({ embedded = false, forceMobile = false }) {
       {/* Top App Announcement Banner (exact live pandahub.com chrome) */}
       {showBanner && (
         <div className="border-b border-panda-line bg-white">
-          <div className="mx-auto flex max-w-[1280px] items-center justify-between px-5 py-2 sm:px-8 xl:px-0">
+          <div className={`mx-auto flex max-w-[1280px] items-center justify-between py-2 ${padClass}`}>
             <div className="flex flex-1 items-center justify-center gap-2.5 sm:gap-3">
               <img
                 src="/assets/panda-app-icon.png"
@@ -173,14 +183,16 @@ export default function Header({ embedded = false, forceMobile = false }) {
                 className="h-6 w-6 rounded-md object-cover shadow-sm"
               />
               <span className="text-[12.5px] font-medium text-panda-ink">Panda Hub app</span>
-              <span className="hidden text-[12.5px] text-panda-muted sm:inline">
-                The better way to book
-              </span>
+              {!isMob && (
+                <span className="hidden text-[12.5px] text-panda-muted sm:inline">
+                  The better way to book
+                </span>
+              )}
               <a
                 href="https://www.pandahub.com/app"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-md bg-[#F2F5F9] px-3 py-1 text-[11.5px] font-medium text-panda-ink transition hover:bg-panda-blue50 hover:text-panda-blueInk"
+                className="whitespace-nowrap rounded-md bg-[#F2F5F9] px-3 py-1 text-[11.5px] font-medium text-panda-ink transition hover:bg-panda-blue50 hover:text-panda-blueInk"
               >
                 Get the app
               </a>
@@ -197,24 +209,32 @@ export default function Header({ embedded = false, forceMobile = false }) {
         </div>
       )}
 
-      {/* Exact live pandahub.com Fixed Navbar: Logo left | Nav + Book online + Log In right (max-w-1280px exact match!) */}
-      <div className="mx-auto flex h-[74px] max-w-[1280px] items-center justify-between px-5 sm:px-8 xl:px-0">
+      {/* Exact live pandahub.com Fixed Navbar: Logo left | Nav + Book online + Log In right */}
+      <div className={`mx-auto flex h-[74px] max-w-[1280px] items-center justify-between ${padClass}`}>
         <a
           href="https://www.pandahub.com/"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center transition-transform duration-200 hover:scale-[1.02]"
+          className="inline-flex shrink-0 items-center transition-transform duration-200 hover:scale-[1.02]"
           aria-label="Panda Hub Home"
         >
           <img
             src="/assets/pandahub-logo.svg"
             alt="Panda Hub"
-            className="h-[26px] w-auto sm:h-[28px]"
+            className={isTab ? "h-[24px] w-auto" : "h-[26px] w-auto sm:h-[28px]"}
           />
         </a>
 
-        {/* Right-Grouped Nav Links + Book online + Log In (100% matching pandahub.com!) */}
-        <div className={forceMobile ? "hidden" : "hidden items-center gap-6 md:flex lg:gap-7"}>
+        {/* Right-Grouped Nav Links + Book online + Log In (Compact Tablet spacing so Log In NEVER wraps!) */}
+        <div
+          className={
+            isMob
+              ? "hidden"
+              : isTab
+              ? "flex items-center gap-3"
+              : "hidden items-center gap-6 md:flex lg:gap-7"
+          }
+        >
           <nav
             ref={navRef}
             aria-label="Main navigation"
@@ -422,12 +442,12 @@ export default function Header({ embedded = false, forceMobile = false }) {
           </nav>
 
           {/* Book online + Log In */}
-          <div className="flex items-center gap-4">
+          <div className={`flex shrink-0 items-center ${isTab ? "gap-2" : "gap-4"}`}>
             <a
               href="https://www.pandahub.com/book"
               target="_blank"
               rel="noopener noreferrer"
-              className={styles.ctaSweep}
+              className={`${styles.ctaSweep} whitespace-nowrap ${isTab ? "!px-3.5 !text-[13px]" : ""}`}
             >
               Book online
             </a>
@@ -435,21 +455,25 @@ export default function Header({ embedded = false, forceMobile = false }) {
               href="https://www.pandahub.com/login"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[10px] px-3 py-2 text-[14px] font-normal text-panda-ink transition hover:bg-panda-panel"
+              className={`inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[10px] py-2 text-panda-ink transition hover:bg-panda-panel ${
+                isTab ? "px-2 text-[13px]" : "px-3 text-[14px]"
+              }`}
             >
-              <User className="h-4 w-4 text-panda-ink2" />
+              <User className="h-4 w-4 shrink-0 text-panda-ink2" />
               <span>Log In</span>
             </a>
           </div>
         </div>
 
-        {/* Mobile Hamburger (44px accessible target) */}
+        {/* Mobile Hamburger (44px accessible target - works in Mobile preview mode too!) */}
         <button
           type="button"
           aria-label="Open navigation"
           aria-expanded={mobileMenuOpen}
           onClick={() => setMobileMenuOpen(true)}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-panda-line text-panda-ink transition hover:bg-panda-panel md:hidden"
+          className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border border-panda-line text-panda-ink transition hover:bg-panda-panel ${
+            isMob ? "flex" : "md:hidden"
+          }`}
         >
           <Menu className="h-5 w-5" />
         </button>
@@ -463,7 +487,9 @@ export default function Header({ embedded = false, forceMobile = false }) {
             role="dialog"
             aria-modal="true"
             aria-label="Mobile navigation"
-            className="animate-backdrop fixed inset-0 z-[100] flex justify-end bg-black/45 p-3 backdrop-blur-[2px] md:hidden"
+            className={`animate-backdrop fixed inset-0 z-[100] flex justify-end bg-black/45 p-3 backdrop-blur-[2px] ${
+              isMob ? "" : "md:hidden"
+            }`}
             onClick={() => setMobileMenuOpen(false)}
           >
             <div

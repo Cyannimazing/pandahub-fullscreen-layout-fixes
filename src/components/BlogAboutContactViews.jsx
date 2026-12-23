@@ -12,6 +12,13 @@ import {
 } from "@/content/pages.mjs";
 import ArrowSparkline from "./ArrowSparkline";
 
+function getPad(device) {
+  if (device === "mobile") return "px-4";
+  if (device === "tablet") return "px-6";
+  if (device === "desktop") return "px-10";
+  return "px-5 sm:px-8 xl:px-0";
+}
+
 export function BlogHubView({ device = "full" }) {
   const isMob = device === "mobile";
   const isTab = device === "tablet";
@@ -29,7 +36,7 @@ export function BlogHubView({ device = "full" }) {
 
   return (
     <div className="bg-panda-panel py-8 lg:py-10">
-      <div className={`mx-auto max-w-[1280px] ${isMob ? "px-4" : "px-6 xl:px-0"}`}>
+      <div className={`mx-auto max-w-[1280px] ${getPad(device)}`}>
         {/* FIXED FULL-WIDTH 1280PX TOPICAL MAP EXPLORER (Koray 32:02 bug resolved!) */}
         <div className="rounded-[20px] border border-panda-line bg-white p-5 sm:p-7 shadow-[0_10px_28px_rgba(17,19,23,0.05)]">
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
@@ -196,7 +203,7 @@ export function BlogPostView({ device = "full" }) {
 
   return (
     <div className="bg-white py-8 lg:py-10">
-      <div className={`mx-auto max-w-[1280px] ${isMob ? "px-4" : "px-6 xl:px-0"}`}>
+      <div className={`mx-auto max-w-[1280px] ${getPad(device)}`}>
         {/* ATF Template Type Selector */}
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <span className="font-mono text-[10.5px] font-medium uppercase tracking-wider text-panda-muted">
@@ -411,7 +418,7 @@ export function AboutView({ device = "full" }) {
 
   return (
     <div className="bg-panda-panel py-8 lg:py-10">
-      <div className={`mx-auto max-w-[1280px] ${isMob ? "px-4" : "px-6 xl:px-0"}`}>
+      <div className={`mx-auto max-w-[1280px] ${getPad(device)}`}>
         {/* FIXED FULL-SCREEN LIVE NETWORK PANEL (No browser shrinking needed!) */}
         <div className="rounded-[22px] bg-[#181D27] p-5 sm:p-8 text-white shadow-[0_14px_38px_rgba(17,19,23,0.16)]">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -600,7 +607,7 @@ export function ContactView({ device = "full" }) {
 
   return (
     <div className="bg-white py-8 lg:py-10">
-      <div className={`mx-auto max-w-[1280px] ${isMob ? "px-4" : "px-6 xl:px-0"}`}>
+      <div className={`mx-auto max-w-[1280px] ${getPad(device)}`}>
         {/* FIXED TOP STATUS PILLS (Safe top clearance - zero navbar clipping!) */}
         <div className="flex flex-wrap items-center gap-2">
           <span className="rounded-full bg-panda-greenTint px-3 py-1 font-mono text-[10.5px] font-medium uppercase text-panda-green">

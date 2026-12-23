@@ -10,6 +10,8 @@ import CustomSelect from "./CustomSelect";
 export default function HomeView({ device = "full" }) {
   const isMob = device === "mobile";
   const isTab = device === "tablet";
+  const isDesk = device === "desktop";
+  const padClass = isMob ? "px-4" : isTab ? "px-6" : isDesk ? "px-10" : "px-5 sm:px-8 xl:px-0";
 
   const [catId, setCatId] = useState("detailing");
   const [service, setService] = useState("Full detailing");
@@ -80,7 +82,7 @@ export default function HomeView({ device = "full" }) {
     <div className="bg-white">
       {/* HERO ABOVE-THE-FOLD (Compact 1280px centered grid fitting cleanly in 900px height!) */}
       <section className={isMob ? "py-6" : "py-9 lg:py-11"}>
-        <div className={`mx-auto max-w-[1280px] ${isMob ? "px-4" : "px-6 xl:px-0"}`}>
+        <div className={`mx-auto max-w-[1280px] ${padClass}`}>
           <div className={`grid gap-7 ${isMob || isTab ? "grid-cols-1" : "grid-cols-12 items-stretch"}`}>
             {/* LEFT: Headline + Smart Booking Estimator */}
             <div className={`flex flex-col justify-between gap-4 ${isMob || isTab ? "" : "col-span-7"}`}>
@@ -228,8 +230,8 @@ export default function HomeView({ device = "full" }) {
                   )}
                 </div>
 
-                {/* Live Estimate Dark CTA Bar (Fits cleanly above the fold!) */}
-                <div className="mt-3.5 flex flex-col justify-between gap-3 rounded-[14px] bg-[#181D27] px-4 py-3.5 text-white sm:flex-row sm:items-center">
+                {/* Live Estimate Dark CTA Bar (Stacks cleanly on Mobile preview!) */}
+                <div className={`mt-3.5 flex justify-between gap-3 rounded-[14px] bg-[#181D27] px-4 py-3.5 text-white ${isMob ? "flex-col items-stretch" : "flex-col sm:flex-row sm:items-center"}`}>
                   <div>
                     <div className="font-mono text-[10px] font-medium uppercase tracking-wider text-panda-blue100">
                       Your upfront estimate
@@ -381,57 +383,80 @@ export default function HomeView({ device = "full" }) {
             </div>
           </div>
 
-          {/* 4-CARD ICON-ANCHORED INTERACTIVE KPI BAR (Floating Cursor-Proximity Trend Popover!) */}
+          {/* 4-CARD ICON-ANCHORED INTERACTIVE KPI BAR (Cursor-Proximity Floating Popover + Upward Caret!) */}
           <div data-reveal-grid className={`mt-7 grid gap-3.5 ${isMob ? "grid-cols-1" : isTab ? "grid-cols-2" : "grid-cols-4"}`}>
             {HOME_DATA.kpis.map((kpi, idx) => {
               const isOpen = activeKpi === kpi.id;
               const KpiIcon = [CheckCircle2, ShieldCheck, MapPin, Clock][idx % 4];
+              const alignRight = !isMob && (idx === 3 || (isTab && idx % 2 === 1));
               return (
-                <div key={kpi.id} className="relative">
-                  <button
-                    type="button"
-                    onClick={() => setActiveKpi(isOpen ? null : kpi.id)}
-                    onMouseEnter={() => !isMob && setActiveKpi(kpi.id)}
-                    onMouseLeave={() => !isMob && setActiveKpi(null)}
-                    className={`w-full rounded-[14px] border p-4 text-left transition ${
-                      isOpen
-                        ? "border-panda-blue bg-panda-blue50/70 shadow-sm"
-                        : "border-panda-line bg-white hover:border-panda-blue100"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-medium uppercase tracking-wider text-panda-blueInk">
-                        <KpiIcon className="h-3.5 w-3.5 shrink-0" />
-                        {kpi.label}
-                      </span>
-                      <span className="inline-flex items-center gap-1 font-mono text-[10px] text-panda-muted">
-                        Timeline <Info className="h-3 w-3" />
-                      </span>
-                    </div>
-                    <div className="mt-1.5 text-[28px] font-light leading-tight text-panda-ink">
-                      {kpi.value}
-                    </div>
-                    <div className="mt-0.5 text-[12px] text-panda-muted">{kpi.sub}</div>
-                  </button>
+                <div
+                  key={kpi.id}
+                  className={`relative rounded-[14px] border p-4 text-left transition ${
+                    isOpen
+                      ? "border-panda-blue bg-panda-blue50/70 shadow-sm"
+                      : "border-panda-line bg-white hover:border-panda-blue100"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-medium uppercase tracking-wider text-panda-blueInk">
+                      <KpiIcon className="h-3.5 w-3.5 shrink-0" />
+                      {kpi.label}
+                    </span>
 
-                  {/* Floating Overlay Popover (ABSOLUTE - zero layout height shift!) */}
-                  {isOpen && (
-                    <div className="animate-tooltip absolute left-0 right-0 top-[calc(100%+8px)] z-30 rounded-[14px] border border-panda-line2 bg-white p-4 shadow-[0_14px_34px_rgba(17,19,23,0.16)] sm:w-[320px]">
-                      <div className="text-[13px] font-medium text-panda-ink">{kpi.trendTitle}</div>
-                      <p className="mt-0.5 text-[11.5px] leading-[1.45] text-panda-muted">
-                        {kpi.trendNote}
-                      </p>
-                      <ArrowSparkline className="mt-2 h-11 w-full" />
-                      <div className="mt-1.5 flex items-center justify-between border-t border-panda-line pt-2 font-mono text-[10px] text-panda-ink2">
-                        {kpi.points.map((pt) => (
-                          <span key={pt.year}>{pt.year}</span>
-                        ))}
-                      </div>
-                      <div className="mt-1.5 font-mono text-[10.5px] font-medium text-panda-green">
-                        {kpi.delta}
-                      </div>
+                    {/* Cursor-Proximity Info Trigger + Floating Popover anchored RIGHT UNDER ⓘ! */}
+                    <div
+                      className="relative"
+                      onMouseEnter={() => !isMob && setActiveKpi(kpi.id)}
+                      onMouseLeave={() => !isMob && setActiveKpi(null)}
+                    >
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        onClick={() => setActiveKpi(isOpen ? null : kpi.id)}
+                        className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono text-[10px] transition ${
+                          isOpen
+                            ? "bg-panda-blue text-white"
+                            : "text-panda-muted hover:bg-panda-blue50 hover:text-panda-blueInk"
+                        }`}
+                      >
+                        Timeline <Info className="h-3 w-3" />
+                      </button>
+
+                      {isOpen && (
+                        <div
+                          className={`animate-tooltip absolute top-[calc(100%+10px)] z-40 w-[290px] sm:w-[310px] rounded-[14px] border border-panda-line2 bg-white p-4 shadow-[0_14px_34px_rgba(17,19,23,0.16)] ${
+                            isMob || alignRight ? "right-0" : "right-0 md:-right-2"
+                          }`}
+                        >
+                          {/* Crisp upward pointer caret directly under the ⓘ icon! */}
+                          <span
+                            aria-hidden="true"
+                            className="absolute -top-[6px] right-4 h-3 w-3 rotate-45 border-l border-t border-panda-line2 bg-white"
+                          />
+                          <div className="text-[13px] font-medium text-panda-ink">
+                            {kpi.trendTitle}
+                          </div>
+                          <p className="mt-1 text-[11.5px] leading-[1.45] text-panda-muted">
+                            {kpi.trendNote}
+                          </p>
+                          <ArrowSparkline className="mt-2.5 h-11 w-full" />
+                          <div className="mt-1.5 flex items-center justify-between border-t border-panda-line pt-2 font-mono text-[10px] text-panda-ink2">
+                            {kpi.points.map((pt) => (
+                              <span key={pt.year}>{pt.year}</span>
+                            ))}
+                          </div>
+                          <div className="mt-1.5 font-mono text-[10.5px] font-medium text-panda-green">
+                            {kpi.delta}
+                          </div>
+                        </div>
+                      )}
                     </div>
-                  )}
+                  </div>
+                  <div className="mt-1.5 text-[28px] font-light leading-tight text-panda-ink">
+                    {kpi.value}
+                  </div>
+                  <div className="mt-0.5 text-[12px] text-panda-muted">{kpi.sub}</div>
                 </div>
               );
             })}
@@ -441,7 +466,7 @@ export default function HomeView({ device = "full" }) {
 
       {/* CHUNKED EXPANDABLE E-E-A-T OVERVIEW (Koray's 1:06:41 chunking + Cyril's 3-line Read More rule!) */}
       <section className="border-y border-panda-line bg-panda-panel py-8">
-        <div className={`mx-auto max-w-[1280px] ${isMob ? "px-4" : "px-6 xl:px-0"}`}>
+        <div className={`mx-auto max-w-[1280px] ${padClass}`}>
           <div className="rounded-[16px] border border-panda-line bg-white p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-[18px] font-medium text-panda-ink">
@@ -502,7 +527,7 @@ export default function HomeView({ device = "full" }) {
 
       {/* SERVICES CATALOG + 1-OPEN-STATE FAQ */}
       <section className="py-10">
-        <div className={`mx-auto max-w-[1280px] ${isMob ? "px-4" : "px-6 xl:px-0"}`}>
+        <div className={`mx-auto max-w-[1280px] ${padClass}`}>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-panda-blueInk">

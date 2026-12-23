@@ -13,6 +13,8 @@ import CaliforniaReliefMap from "./CaliforniaReliefMap";
 export function StateView({ device = "full" }) {
   const isMob = device === "mobile";
   const isTab = device === "tablet";
+  const isDesk = device === "desktop";
+  const padClass = isMob ? "px-4" : isTab ? "px-6" : isDesk ? "px-10" : "px-5 sm:px-8 xl:px-0";
 
   const [selectedCityId, setSelectedCityId] = useState("los-angeles");
   const [svcId, setSvcId] = useState("full");
@@ -26,7 +28,7 @@ export function StateView({ device = "full" }) {
 
   return (
     <div className="bg-panda-panel py-7 lg:py-9">
-      <div className={`mx-auto max-w-[1280px] ${isMob ? "px-4" : "px-6 xl:px-0"}`}>
+      <div className={`mx-auto max-w-[1280px] ${padClass}`}>
         {/* Flagship Fix: H1 + Estimator + California Map ALL visible together & flush equal height! */}
         <div className="rounded-[20px] border border-panda-line bg-white p-5 sm:p-7 shadow-[0_10px_28px_rgba(17,19,23,0.06)]">
           <div className={`grid gap-6 ${isMob || isTab ? "grid-cols-1" : "grid-cols-12 items-stretch"}`}>
@@ -235,6 +237,8 @@ export function StateView({ device = "full" }) {
 export function CityView({ device = "full" }) {
   const isMob = device === "mobile";
   const isTab = device === "tablet";
+  const isDesk = device === "desktop";
+  const padClass = isMob ? "px-4" : isTab ? "px-6" : isDesk ? "px-10" : "px-5 sm:px-8 xl:px-0";
 
   const [districtId, setDistrictId] = useState("los-angeles");
   const [reviewsOnly, setReviewsOnly] = useState(false);
@@ -243,7 +247,7 @@ export function CityView({ device = "full" }) {
 
   return (
     <div className="bg-white py-8 lg:py-10">
-      <div className={`mx-auto max-w-[1280px] ${isMob ? "px-4" : "px-6 xl:px-0"}`}>
+      <div className={`mx-auto max-w-[1280px] ${padClass}`}>
         <div className={`grid gap-7 ${isMob || isTab ? "grid-cols-1" : "grid-cols-12 items-stretch"}`}>
           {/* Left: City Headline + Copy + Reviews */}
           <div className={`flex flex-col justify-between gap-5 ${isMob || isTab ? "" : "col-span-7"}`}>

@@ -223,12 +223,12 @@ export default function PageSuiteShell() {
           style={{ maxWidth: vpMeta.maxWidth }}
           className={`mx-auto bg-white transition-all duration-300 ${
             isFramed
-              ? "overflow-hidden rounded-[20px] border border-panda-line2 shadow-[0_18px_50px_rgba(17,19,23,0.14)]"
+              ? "overflow-x-clip rounded-[20px] border border-panda-line2 shadow-[0_18px_50px_rgba(17,19,23,0.14)]"
               : "w-full"
           }`}
         >
-          {/* Official Live pandahub.com Header (Non-overlapping inside switcher shell!) */}
-          <Header embedded forceMobile={device === "mobile"} />
+          {/* Official Live pandahub.com Header (Exact viewport-aware padding & Tablet/Mobile chrome!) */}
+          <Header embedded viewport={device} />
 
           {/* Active Page Stage with Full GSAP ScrollTrigger + Hero + Count-Up Choreography */}
           <main>
@@ -236,7 +236,7 @@ export default function PageSuiteShell() {
           </main>
 
           {/* Official Live pandahub.com 25-Link Footer (Zero Built by Cyril AI!) */}
-          <Footer />
+          <Footer viewport={device} />
         </div>
       </div>
     </div>
