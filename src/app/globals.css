@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #ffffff;
+  color: #222429;
+  font-family: var(--font-poppins), "Poppins", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/* Hide scrollbars cleanly for horizontal Mirage Fade swipe tracks */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Direct text alpha-fade mask for smooth GSAP Read More height expansion (zero opaque fade boxes!) */
+.read-more-fade-mask {
+  -webkit-mask-image: linear-gradient(180deg, #000000 0%, #000000 56%, rgba(0, 0, 0, 0.28) 100%);
+  mask-image: linear-gradient(180deg, #000000 0%, #000000 56%, rgba(0, 0, 0, 0.28) 100%);
+}
+
+/* 6-stop optical Mirage Fade right overlay */
+.mirage-fade-white {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.14) 25%,
+    rgba(255, 255, 255, 0.42) 50%,
+    rgba(255, 255, 255, 0.76) 72%,
+    rgba(255, 255, 255, 0.94) 88%,
+    rgba(255, 255, 255, 1) 100%
+  );
+}
+
+.mirage-fade-panel {
+  background: linear-gradient(
+    90deg,
+    rgba(242, 245, 249, 0) 0%,
+    rgba(242, 245, 249, 0.14) 25%,
+    rgba(242, 245, 249, 0.42) 50%,
+    rgba(242, 245, 249, 0.76) 72%,
+    rgba(242, 245, 249, 0.94) 88%,
+    rgba(242, 245, 249, 1) 100%
+  );
+}
+
+/* Modal & backdrop lively entrances (THEME.md: .18s backdrop, .24s dialog) */
+@keyframes backdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translate(-50%, 14px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+@keyframes tooltipPop {
+  from { opacity: 0; transform: translateY(5px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes rowFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-backdrop {
+  animation: backdropIn 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.animate-modal {
+  animation: modalIn 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.animate-toast {
+  animation: toastIn 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.animate-tooltip {
+  animation: tooltipPop 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: top right;
+}
+.animate-row-in {
+  animation: rowFadeIn 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Liquid-smooth FAQ accordion grid transition */
+.faq-body-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.faq-body-grid[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.faq-body-inner {
+  overflow: hidden;
+}
+
+/* Restrained 6px card lift on hover (matching THEME.md Services motion) */
+.card-lift {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease;
+}
+.card-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 32px rgba(17, 19, 23, 0.08);
+  border-color: #d3e8ff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-backdrop,
+  .animate-modal,
+  .animate-toast {
+    animation: none;
+  }
+  .card-lift:hover {
+    transform: none;
+  }
+}
+
+/* Interactive US Choropleth Map path states */
+.us-map-svg svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.us-map-svg path {
+  transition: opacity 0.15s ease, filter 0.15s ease, stroke-width 0.15s ease;
+  cursor: pointer;
+}
+
+.us-map-svg path:hover {
+  filter: brightness(0.88);
+  stroke: #222429 !important;
+  stroke-width: 1.8px !important;
+}
