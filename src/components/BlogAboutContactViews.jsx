@@ -330,19 +330,55 @@ export function AboutView({ device = "full" }) {
               )}
             </div>
 
-            <div className={`mt-4 grid gap-3 ${isMob ? "grid-cols-2" : "grid-cols-4"}`}>
-              {[
-                ["Certified Pros", `${cityObj.pros}`],
-                ["Bookings Today", `${cityObj.bookingsToday}`],
-                ["Median Arrival", cityObj.arrival],
-                ["Top Demand", cityObj.topService],
-              ].map(([k, v]) => (
-                <div key={k} className="rounded-[10px] bg-white/5 px-3 py-2.5">
-                  <div className="font-mono text-[9.5px] uppercase text-panda-blue100">{k}</div>
-                  <div className="mt-0.5 text-[15px] font-medium text-white">{v}</div>
-                </div>
-              ))}
-            </div>
+            {viewMode === "table" ? (
+              <div className="mt-4 overflow-x-auto rounded-[12px] border border-white/10">
+                <table className="w-full min-w-[520px] text-left text-[12.5px]">
+                  <thead className="border-b border-white/10 bg-white/5 font-mono text-[10px] uppercase tracking-wider text-panda-blue100">
+                    <tr>
+                      <th className="px-3.5 py-2.5">Metro Hub</th>
+                      <th className="px-3.5 py-2.5">Certified Pros</th>
+                      <th className="px-3.5 py-2.5">Bookings Today</th>
+                      <th className="px-3.5 py-2.5">Median Arrival</th>
+                      <th className="px-3.5 py-2.5">Top Demand</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-white/10">
+                    {ABOUT_DATA.cities.map((c) => {
+                      const active = c.city === selectedCity;
+                      return (
+                        <tr
+                          key={c.city}
+                          onClick={() => setSelectedCity(c.city)}
+                          className={`cursor-pointer transition ${
+                            active ? "bg-panda-blue/20 text-white" : "text-white/80 hover:bg-white/5"
+                          }`}
+                        >
+                          <td className="px-3.5 py-2.5 font-medium text-white">{c.city}</td>
+                          <td className="px-3.5 py-2.5 font-mono">{c.pros}</td>
+                          <td className="px-3.5 py-2.5 font-mono">{c.bookingsToday}</td>
+                          <td className="px-3.5 py-2.5 font-mono text-panda-greenTint">{c.arrival}</td>
+                          <td className="px-3.5 py-2.5">{c.topService}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <div className={`mt-4 grid gap-3 ${isMob ? "grid-cols-2" : "grid-cols-4"}`}>
+                {[
+                  ["Certified Pros", `${cityObj.pros}`],
+                  ["Bookings Today", `${cityObj.bookingsToday}`],
+                  ["Median Arrival", cityObj.arrival],
+                  ["Top Demand", cityObj.topService],
+                ].map(([k, v]) => (
+                  <div key={k} className="rounded-[10px] bg-white/5 px-3 py-2.5">
+                    <div className="font-mono text-[9.5px] uppercase text-panda-blue100">{k}</div>
+                    <div className="mt-0.5 text-[15px] font-medium text-white">{v}</div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
